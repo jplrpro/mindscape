@@ -19,6 +19,7 @@ MindScape est une application de bureau développée en Python, destinée à Ubu
 - Ubuntu
 - Windows
 
+![Mindscape : un graphe chrono et un graphe d'entités avec cartographie](exemple1.png)
 
 ![Mindscape : un graphe chrono et un graphe d'entités dans la même vue](mindscape_ex1.png)
 
