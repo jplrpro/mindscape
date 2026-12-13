@@ -25,10 +25,11 @@ MindScape est une application de bureau développée en Python, destinée à Ubu
 
 ## Fonctionnalités
 
-- **Graphes d'entités** : créez des entités avec icône et nom, reliez-les par des liaisons nommées, ajoutez des post-it.
+- **Graphes d'entités** : créez des entités avec icône et nom, reliez-les par des liaisons nommées, ajoutez des post-it. Un point GPS peut être donné à chaque entité pour la visualiser sur une carte interactive.
 - **Motivation des liaisons** : décrivez le pourquoi d'une liaison et affichez-le sous son nom (bouton *Motiv. Liaison*).
 - **Graphes chrono** : placez des événements datés et des périodes sur une échelle de temps, avec des lignes (chronogrammes) rattachées à une entité.
-- **Logigrammes** : grace a un Add-on fourni avec MindScape
+- **Images** : cet Add-on permet de copier coller directement des images dans le diagramme. Un point GPS peut être donné à chaque image pour visualiser une cartographie interactive.
+- **Logigrammes** : grâce a un Add-on fourni avec MindScape
 - **Plusieurs onglets** : un onglet par graphe ou par chronogramme (*+ Onglet*, *+ Onglet Chrono*).
 - **Recherche** : retrouvez une entité, un post-it ou un onglet par son nom, dans un ou plusieurs onglets.
 - **Édition confortable** : annuler / rétablir, copier / coller, zoom, impression.
