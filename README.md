@@ -6,11 +6,11 @@ MindScape est une application de bureau développée en Python, destinée à Ubu
 
 ## Fonctionnalités
 
-- Réalisation de graphes relationnels et chronologiques
-- Gestion des entités et des liaisons
-- Ajout de Post-it
+- Réalisation de graphes relationnels et chronologiques avec projection sur cartographie si nécessaire
+- Gestion des entités géolocalisables (ou non) et des liaisons
+- Ajout de Post-it et d'images redimensionnables et géolocalisées 
 - Gestion des Add-ons comme "Logigrammes" (fourni avec MindScape)
-- Organisation automatique des graphes
+- Organisation automatique des graphes (en cours de développement)
 - Exportation pdf et impression A0 A1 A2 A3 A4
 - Possibilité de développer vos propres Add-ons
 
@@ -18,6 +18,8 @@ MindScape est une application de bureau développée en Python, destinée à Ubu
 
 - Ubuntu
 - Windows
+
+Cette application est portable et peut fonctionner sur clé USB si besoin.
 
 ![Mindscape : un graphe chrono et un graphe d'entités avec cartographie](exemple1.png)
 
