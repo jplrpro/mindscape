@@ -21,7 +21,7 @@ MindScape est une application de bureau développée en Python, destinée à Ubu
 
 ![Mindscape : un graphe chrono et un graphe d'entités avec cartographie](exemple1.png)
 
-![Cartographie](*https://jplrpro.github.io/mindscape/carto.html?lat=48.855691&lon=2.344396*)
+[Cartographie](https://jplrpro.github.io/mindscape/carto.html?lat=48.855691&lon=2.344396)
 
 ## Fonctionnalités
 
