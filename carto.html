@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -175,6 +174,21 @@ button.action {
 .couche-nom {
     flex: 1;
     overflow-wrap: anywhere;
+    cursor: text;
+    border-bottom: 1px dashed #999;
+}
+
+.couche-nom:hover {
+    background: #fff6c8;
+}
+
+.champ-couche-nom {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    padding: 2px 4px;
+    border: 1px solid #888;
+    border-radius: 3px;
 }
 
 .supprimer {
@@ -350,6 +364,32 @@ button.action {
     cursor: pointer;
 }
 
+
+@keyframes pulse-max-cluster {
+    0% {
+        box-shadow: 0 0 0 2px #333, 0 0 4px #000, 0 0 0 0 rgba(255, 100, 0, 0.85);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 2px #333, 0 0 6px #000, 0 0 0 14px rgba(255, 100, 0, 0);
+        transform: scale(1.12);
+    }
+    100% {
+        box-shadow: 0 0 0 2px #333, 0 0 4px #000, 0 0 0 0 rgba(255, 100, 0, 0);
+        transform: scale(1);
+    }
+}
+
+.cluster-couche.cluster-max-pulse {
+    animation: pulse-max-cluster 1.5s infinite ease-in-out;
+    z-index: 600 !important;
+}
+
+.point-csv.point-max-pulse {
+    animation: pulse-max-cluster 1.5s infinite ease-in-out;
+    z-index: 600 !important;
+}
+
 .cluster-couche {
     display: flex;
     align-items: center;
@@ -414,6 +454,199 @@ button.action {
     background: #e1e9f5;
 }
 
+#bandeau-triangulation {
+    display: none;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1200;
+    background: #fffdf0;
+    border: 2px solid #ff6a00;
+    border-radius: 6px;
+    padding: 10px 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 90%;
+}
+
+#bandeau-triangulation.actif {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#bandeau-triangulation .tri-texte {
+    color: #222;
+}
+
+#bandeau-triangulation .tri-etape {
+    font-weight: bold;
+    color: #c84b00;
+}
+
+#bandeau-triangulation button {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.repere-barycentre-fluo {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff5e00;
+    border: 2.5px solid #ffffff;
+    box-shadow:
+        0 0 6px #ff5e00,
+        0 0 14px #ff8800,
+        0 0 22px rgba(255, 110, 0, 0.95);
+}
+
+#bandeau-mesure {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1200;
+    background: #eef6ff;
+    border: 2px solid #1d64c8;
+    border-radius: 6px;
+    padding: 10px 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 92%;
+}
+
+#bandeau-mesure.actif {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#bandeau-mesure .mes-etape {
+    font-weight: bold;
+    color: #0e4796;
+}
+
+#bandeau-mesure button {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.etiquette-distance {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #1d64c8;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #0e4796;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#dialogueMessageURL {
+    width: 460px;
+    max-width: 92vw;
+    padding: 0;
+    border: 1px solid #888;
+    border-radius: 6px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+#dialogueMessageURL::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+#dialogueMessageURL .contenu-dialogue {
+    padding: 18px 22px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#dialogueMessageURL h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+#dialogueMessageURL .texte-message {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#dialogueMessageURL .pied-dialogue {
+    margin-top: 16px;
+    text-align: right;
+}
+#bandeau-zone {
+    display: none;
+    position: absolute;
+    top: 102px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1200;
+    background: #f3f9f4;
+    border: 2px solid #2e7d32;
+    border-radius: 6px;
+    padding: 9px 14px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 94%;
+}
+
+#bandeau-zone.actif {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#bandeau-zone .zone-etape {
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+#bandeau-zone input[type="number"] {
+    width: 82px;
+    padding: 3px 5px;
+    border: 1px solid #2e7d32;
+    border-radius: 4px;
+}
+
+#bandeau-zone button {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.poignee-zone-centre {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #1b5e20;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+}
+
+.poignee-zone-centre:active {
+    cursor: grabbing;
+}
+
+.poignee-zone-rayon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2e7d32;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    cursor: ew-resize;
+}
+
 @media (max-width: 650px) {
     #menu {
         width: 210px;
@@ -425,6 +658,7 @@ button.action {
         font-size: 16px;
     }
 }
+
 </style>
 </head>
 
@@ -435,7 +669,14 @@ button.action {
     <aside id="menu">
 
         <h2><a href="https://jplrpro.github.io/mindscape/" target="_blank" rel="noopener noreferrer" title="Mindscape – graphes relationnels et chronologiques">Carto MindScape</a></h2>
-
+        <div id="don" style="margin-top:15px;text-align:center;">
+            <a id="lienDon"
+               href="https://donate.stripe.com/eVq8wP8LR7SgfprdOo2sM03"
+               target="_blank" rel="noopener noreferrer"
+               style="display:block;padding:8px 10px;border:1px solid #c9a400;border-radius:4px;border-color:#ff7b00;background:#fff0d6;color:#7a2e00;font-size:13px;text-decoration:none;">
+               ☕ <b>Soutenir MindScape </b><br>(faire un don)
+            </a>
+        </div>
         <h3>Trouver une adresse ou des coordonnées</h3>
 
         <div style="display:flex;gap:4px;">
@@ -486,14 +727,7 @@ button.action {
                 onclick="ouvrirDialogueFormatCSV()">
             Format attendu du fichier CSV
         </button>
-        <div id="don" style="margin-top:15px;text-align:center;">
-            <a id="lienDon"
-               href="https://donate.stripe.com/eVq8wP8LR7SgfprdOo2sM03"
-               target="_blank" rel="noopener noreferrer"
-               style="display:block;padding:8px 10px;border:1px solid #c9a400;border-radius:4px;background:#fff6c8;color:#5a4a00;font-size:13px;text-decoration:none;">
-                ☕ Soutenir le projet (faire un don)
-            </a>
-        </div>
+
         <h3>Couches importées</h3>
 
         <div id="listeCouches">
@@ -502,14 +736,6 @@ button.action {
             </p>
         </div>
 
-        <button class="action" onclick="toutAfficher()">
-            Tout afficher
-        </button>
-
-        <button class="action" onclick="toutMasquer()">
-            Tout masquer
-        </button>
-
         <h3>Regroupement</h3>
 
         <label class="option-affichage">
@@ -517,6 +743,20 @@ button.action {
                    onchange="changerRegroupement(this.checked)">
             Regrouper les points proches
         </label>
+
+        <div id="controlesSeuilCluster" style="margin-top:8px;font-size:12px;">
+            <label style="display:flex;align-items:center;gap:6px;">
+                Seuil :
+                <input type="range" id="curseurSeuilCluster"
+                       min="1" max="1" step="1" value="1"
+                       style="flex:1;min-width:0;">
+                <span id="valeurSeuilCluster" style="min-width:24px;text-align:right;font-weight:bold;">1</span>
+                <input type="color" id="couleurSeuilCluster"
+                       value="#ffeb3b"
+                       title="Couleur de l'intérieur des clusters >= au seuil"
+                       style="width:24px;height:22px;padding:0;border:1px solid #666;background:none;cursor:pointer;flex-shrink:0;">
+            </label>
+        </div>
 
         <h3>Sauvegarder</h3>
 
@@ -537,6 +777,21 @@ button.action {
                    onchange="changerAffichageNoms('csv', this.checked)">
             Afficher les noms des repères CSV (toutes les couches)
         </label>
+
+        <button type="button" class="action" id="boutonMesurerDistance"
+                style="margin-top:16px;background:#e4f0ff;border-color:#1d64c8;color:#0e3d7d;font-weight:bold;">
+            Mesurer distance
+        </button>
+
+        <button type="button" class="action" id="boutonTracerZone"
+                style="margin-top:8px;background:#e8f5e9;border-color:#2e7d32;color:#1b5e20;font-weight:bold;">
+            Tracer zone
+        </button>
+
+        <button type="button" class="action" id="boutonTriangulation"
+                style="margin-top:8px;background:#fff0d6;border-color:#ff7b00;color:#7a2e00;font-weight:bold;">
+            Triangulation
+        </button>
 
         <div id="aide">
             <strong>Aide</strong>
@@ -560,6 +815,11 @@ button.action {
                     de points ; la survoler indique le détail par fichier.</li>
                 <li>Clic sur une pastille de regroupement : écarter les points.
                     Double clic : zoomer dessus.</li>
+                <li>Mesurer distance : cliquer des points consécutifs (ou des
+                    pastilles) pour mesurer la distance cumulée ; touche Échap
+                    pour réinitialiser et effacer.</li>
+                <li>Triangulation : cliquer 3 points (ou pastilles) pour placer
+                    un repère barycentre orange fluo.</li>
                 <li>Champ « Trouver une adresse ou des coordonnées » : saisir
                     une adresse, ou des coordonnées (degrés décimaux, degrés
                     minutes secondes, Lambert 93 ou Lambert II étendu) pour
@@ -583,7 +843,7 @@ button.action {
                href="https://donate.stripe.com/eVq8wP8LR7SgfprdOo2sM03"
                target="_blank" rel="noopener noreferrer"
                style="display:block;padding:8px 10px;border:1px solid #c9a400;border-radius:4px;background:#fff6c8;color:#5a4a00;font-size:13px;text-decoration:none;">
-                ☕ Soutenir le projet (faire un don)
+               ☕ <b>Soutenir MaddLite </b><br>(faire un don)
             </a>
         </div>
 
@@ -594,6 +854,37 @@ button.action {
         <div id="titre-carte"><a href="https://jplrpro.github.io/mindscape/" target="_blank" rel="noopener noreferrer" title="Mindscape – graphes relationnels et chronologiques">Carto MindScape</a></div>
 
         <div id="map"></div>
+
+        <div id="bandeau-triangulation" role="dialog" aria-live="polite">
+            <span class="tri-texte">
+                <span class="tri-etape" id="triEtape">Cliquez 3 points sur la carte (0 / 3).</span>
+                <span id="triDetail">Sélectionnez le 1er point sur la carte.</span>
+            </span>
+            <button type="button" id="boutonAnnulerTriangulation">Annuler</button>
+        </div>
+
+        <div id="bandeau-mesure" role="dialog" aria-live="polite">
+            <span class="mes-texte">
+                <span class="mes-etape" id="mesEtape">Mesure de distance : cliquez des points consécutifs.</span>
+                <span id="mesDetail">Total : 0,00 km (Échap pour réinitialiser et effacer).</span>
+            </span>
+            <button type="button" id="boutonEffacerMesure">Effacer (Échap)</button>
+        </div>
+
+        <div id="bandeau-zone" role="dialog" aria-live="polite">
+            <span class="zone-etape">Tracer zone : cliquez un point, une pastille ou un cluster.</span>
+            <label style="display:flex;align-items:center;gap:5px;">
+                Rayon :
+                <input type="number" id="rayonZoneValeur" value="10" min="0.1" step="0.5">
+                <select id="rayonZoneUnite" style="padding:3px;">
+                    <option value="m">m</option>
+                    <option value="km" selected>km</option>
+                </select>
+            </label>
+            <input type="range" id="rayonZoneCurseur" min="100" max="50000" step="100" value="10000" style="width:120px;">
+            <input type="color" id="couleurZone" value="#2e7d32" title="Couleur du cercle">
+            <button type="button" id="boutonFermerZone">Terminer (Échap)</button>
+        </div>
 
         <div id="indicateur-depot">
             <span>Déposez un fichier CSV pour l'importer</span>
@@ -768,6 +1059,9 @@ button.action {
 Vieux-Port;Port de Marseille;43.2951;5.3744;rouge
 Tour Eiffel;Paris;48.8584;2.2945;bleu</pre>
 
+<pre>hits;description;latitude;longitude;couleur
+1028;Port de Marseille;43.2951;5.3744;rouge
+512;Paris;48.8584;2.2945;bleu</pre>
         <p>
             Le fichier produit par « Sauvegarder tous les points (CSV) »
             respecte ce format : il peut être réimporté tel quel. Il
@@ -785,7 +1079,17 @@ Tour Eiffel;Paris;48.8584;2.2945;bleu</pre>
 
     </div>
 </dialog>
-
+<dialog id="dialogueMessageURL">
+    <div class="contenu-dialogue">
+        <h3>Message</h3>
+        <p id="texteMessageURL" class="texte-message"></p>
+        <div class="pied-dialogue">
+            <form method="dialog">
+                <button type="submit">Fermer</button>
+            </form>
+        </div>
+    </div>
+</dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -848,7 +1152,6 @@ const URL_IGN = "https://data.geopf.fr/wmts?REQUEST=GetTile&SERVICE=WMTS" +
 const FONDS_CARTE = [
     {
         nom: "Esri – Plan (par défaut)",
-        // Le fond déjà créé ci-dessus : on le retrouve au lieu de le recréer
         couche: (function() {
             let trouve = null;
             map.eachLayer(function(c) {
@@ -908,44 +1211,28 @@ const FONDS_CARTE = [
 ];
 
 (function() {
-
     const liste = document.getElementById("choixFondCarte");
-
     let fondActuel = FONDS_CARTE[0].couche;
 
     FONDS_CARTE.forEach(function(fond, i) {
-
         const option = document.createElement("option");
-
         option.value = i;
         option.textContent = fond.nom;
-
         liste.appendChild(option);
     });
 
     liste.addEventListener("change", function() {
-
         const fond = FONDS_CARTE[Number(liste.value)];
-
         map.removeLayer(fondActuel);
         fond.couche.addTo(map);
         fondActuel = fond.couche;
 
-        // Évite une carte vide si le nouveau fond a un zoom maximal plus faible
         const zoomMax = fond.couche.options.maxZoom;
-
         if (map.getZoom() > zoomMax) {
             map.setZoom(zoomMax);
         }
     });
-
 })();
-
-
-/* =====================================================
-   COUCHE SUPERPOSÉE (2e couche, au-dessus du fond, avec opacité)
-   zIndex élevé : elle reste au-dessus quand on change de fond.
-===================================================== */
 
 const SUPERPOSITIONS = [
     {nom: "Aucune", creer: null},
@@ -1000,127 +1287,252 @@ const SUPERPOSITIONS = [
 ];
 
 (function() {
-
     const liste = document.getElementById("choixSuperposition");
     const curseur = document.getElementById("opaciteSuperposition");
-
     let couche = null;
 
     SUPERPOSITIONS.forEach(function(sup, i) {
-
         const option = document.createElement("option");
-
         option.value = i;
         option.textContent = sup.nom;
-
         liste.appendChild(option);
     });
 
     liste.addEventListener("change", function() {
-
         if (couche) {
             map.removeLayer(couche);
             couche = null;
         }
-
         const sup = SUPERPOSITIONS[Number(liste.value)];
-
         if (!sup.creer) return;
-
         couche = sup.creer();
-
         couche.setOpacity(Number(curseur.value));
         couche.setZIndex(10);
         couche.addTo(map);
     });
 
     curseur.addEventListener("input", function() {
-
         if (couche) couche.setOpacity(Number(curseur.value));
     });
-
 })();
 
-
-/* =====================================================
-   REGROUPEMENT DES POINTS CSV
-   Un seul groupe pour tous les fichiers : les points proches, même de
-   fichiers différents, forment une seule pastille. Elle est un anneau
-   dont chaque couleur (celle d'un fichier) occupe une part
-   proportionnelle au nombre de points de ce fichier.
-===================================================== */
-
 let regrouperPoints = true;
+let seuilCluster = 1;
+let seuilManuel = false;
+let couleurSeuilCluster = "#ffeb3b";
+let maxClusterActuel = 1;
+let dernierZoomConnu = map.getZoom();
 
-// Clic simple sur une pastille de regroupement : on éclate les points
-// autour d'elle (spiderfy) sans modifier le zoom.
-// Double clic : on zoome sur le groupe comme le comportement standard.
+function couleurTexteContraste(hex) {
+    const h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return "#000000";
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance < 0.5 ? "#ffffff" : "#000000";
+}
+
+function appliquerSeuilsEtPulsations() {
+    const clustersCandidats = [];
+    let maxValCluster = 0;
+
+    if (regrouperPoints && groupeGlobal && groupeGlobal._featureGroup && map.hasLayer(groupeGlobal)) {
+        const emprise = map.getBounds();
+        groupeGlobal._featureGroup.eachLayer(function(couche) {
+            if (!(couche instanceof L.MarkerCluster) || !couche._icon || !couche._icon.parentElement) return;
+            if (!emprise.contains(couche.getLatLng())) return;
+            const span = couche._icon.querySelector(".cluster-couche span");
+            const divCluster = couche._icon.querySelector(".cluster-couche");
+            if (!span) return;
+            const val = parseInt(span.textContent, 10);
+            if (Number.isFinite(val) && val >= seuilCluster) {
+                span.style.background = couleurSeuilCluster;
+                span.style.color = couleurTexteContraste(couleurSeuilCluster);
+            } else {
+                span.style.background = "";
+                span.style.color = "";
+            }
+            if (divCluster) divCluster.classList.remove("cluster-max-pulse");
+            if (Number.isFinite(val)) {
+                if (val > maxValCluster) maxValCluster = val;
+                clustersCandidats.push({val: val, divCluster: divCluster});
+            }
+        });
+    }
+
+    const pastillesCandidates = [];
+    let maxValPastille = 0;
+    const empriseCarte = map.getBounds();
+
+    couchesCSV.forEach(function(c) {
+        if (!c.visible) return;
+        c.marqueurs.forEach(function(m) {
+            const el = m.getElement ? m.getElement() : null;
+            const pastille = el ? el.querySelector(".point-csv") : null;
+            if (pastille) {
+                pastille.classList.remove("point-max-pulse");
+                if (el && el.parentElement && empriseCarte.contains(m.getLatLng())) {
+                    const nb = extraireNombreFois(m);
+                    if (nb > maxValPastille) maxValPastille = nb;
+                    pastillesCandidates.push({nb: nb, pastille: pastille});
+                }
+            }
+        });
+    });
+
+    const maxGlobal = Math.max(maxValCluster, maxValPastille);
+    if (maxGlobal > 0) {
+        if (maxValCluster >= maxValPastille) {
+            clustersCandidats.forEach(function(item) {
+                if (item.val === maxGlobal && item.divCluster) {
+                    item.divCluster.classList.add("cluster-max-pulse");
+                }
+            });
+        } else {
+            pastillesCandidates.forEach(function(item) {
+                if (item.nb === maxGlobal && item.pastille) {
+                    item.pastille.classList.add("point-max-pulse");
+                }
+            });
+        }
+    }
+}
+
+function mettreAJourMaxCluster(forcerResetMax = false) {
+    let maxTrouve = 0;
+    if (regrouperPoints && groupeGlobal && groupeGlobal._featureGroup && map.hasLayer(groupeGlobal)) {
+        const emprise = map.getBounds();
+        groupeGlobal._featureGroup.eachLayer(function(couche) {
+            if (!(couche instanceof L.MarkerCluster)) return;
+            if (!couche._icon || !couche._icon.parentElement) return;
+            if (!emprise.contains(couche.getLatLng())) return;
+            const span = couche._icon.querySelector(".cluster-couche span");
+            if (span) {
+                const val = parseInt(span.textContent, 10);
+                if (Number.isFinite(val) && val > maxTrouve) maxTrouve = val;
+            }
+        });
+    }
+    if (maxTrouve < 1) maxTrouve = 1;
+    maxClusterActuel = maxTrouve;
+    const curseur = document.getElementById("curseurSeuilCluster");
+    const libelle = document.getElementById("valeurSeuilCluster");
+    if (!curseur || !libelle) return;
+    curseur.max = String(maxTrouve);
+    if (forcerResetMax || !seuilManuel) {
+        seuilCluster = maxTrouve;
+        seuilManuel = false;
+    } else {
+        seuilCluster = Math.min(Math.max(1, seuilCluster), maxTrouve);
+    }
+    curseur.value = String(seuilCluster);
+    libelle.textContent = String(seuilCluster);
+    appliquerSeuilsEtPulsations();
+}
+
+let minuteurMaxCluster = null;
+let resetSeuilEnAttente = true;
+
+function planifierMajMaxCluster(forcerResetMax = false) {
+    if (forcerResetMax) resetSeuilEnAttente = true;
+    clearTimeout(minuteurMaxCluster);
+    minuteurMaxCluster = setTimeout(function() {
+        const doReset = resetSeuilEnAttente;
+        resetSeuilEnAttente = false;
+        mettreAJourMaxCluster(doReset);
+    }, 180);
+}
+
+(function() {
+    const curseur = document.getElementById("curseurSeuilCluster");
+    const libelle = document.getElementById("valeurSeuilCluster");
+    const couleur = document.getElementById("couleurSeuilCluster");
+    if (curseur && libelle) {
+        curseur.addEventListener("input", function() {
+            seuilManuel = true;
+            seuilCluster = parseInt(curseur.value, 10) || 1;
+            libelle.textContent = String(seuilCluster);
+            if (groupeGlobal && groupeGlobal.refreshClusters) groupeGlobal.refreshClusters();
+            appliquerSeuilsEtPulsations();
+        });
+    }
+    if (couleur) {
+        couleur.addEventListener("input", function() {
+            couleurSeuilCluster = couleur.value;
+            if (groupeGlobal && groupeGlobal.refreshClusters) groupeGlobal.refreshClusters();
+            appliquerSeuilsEtPulsations();
+        });
+    }
+})();
+
 let minuteurClicCluster = null;
 
+function extraireNombreFois(marqueur) {
+    const d = marqueur.donneesSauvegarde || {};
+    if (d.hits !== undefined && d.hits !== null && d.hits !== "") {
+        const valHits = parseInt(String(d.hits).replace(/\s/g, ""), 10);
+        if (Number.isFinite(valHits) && valHits >= 0) return valHits;
+    }
+    const nom = d.nom || "";
+    const match = nom.match(/(\d+)\s*fois/i);
+    if (match) {
+        const val = parseInt(match[1], 10);
+        return Number.isFinite(val) && val >= 0 ? val : 0;
+    }
+    return 0;
+}
 
-// Anneau découpé selon la part de chaque fichier, nombre au centre
 function creerIconeCluster(cluster) {
-
     const enfants = cluster.getAllChildMarkers();
-
     const comptes = new Map();
+    const comptesFois = new Map();
+    let totalFois = 0;
 
     enfants.forEach(function(marqueur) {
-
+        const nbFois = extraireNombreFois(marqueur);
+        totalFois += nbFois;
         if (marqueur.couche) {
-            comptes.set(
-                marqueur.couche,
-                (comptes.get(marqueur.couche) || 0) + 1
-            );
+            comptes.set(marqueur.couche, (comptes.get(marqueur.couche) || 0) + 1);
+            comptesFois.set(marqueur.couche, (comptesFois.get(marqueur.couche) || 0) + nbFois);
         }
     });
 
     const total = enfants.length;
-
     const tranches = [];
     const titres = [];
-
     let debut = 0;
 
-    // Ordre des couches de la liste, pour un anneau toujours identique
     couchesCSV.forEach(function(couche) {
-
         if (!comptes.has(couche)) return;
-
         const nombre = comptes.get(couche);
-
-        const fin = debut + nombre / total * 100;
-
-        tranches.push(
-            (couche.couleurAffichee || "#0000ff") +
-            " " + debut + "% " + fin + "%"
-        );
-
-        titres.push(couche.nom + " : " + nombre);
-
+        const nbFoisCouche = comptesFois.get(couche);
+        const partCouche = totalFois > 0 ? nbFoisCouche / totalFois : nombre / total;
+        const fin = debut + partCouche * 100;
+        tranches.push((couche.couleurAffichee || "#0000ff") + " " + debut + "% " + fin + "%");
+        titres.push(couche.nom + " : " + nbFoisCouche + " fois (" + nombre + " point(s))");
         debut = fin;
     });
 
     const cercle = document.createElement("div");
-
     cercle.className = "cluster-couche";
-
     if (tranches.length > 1) {
-        cercle.style.background =
-            "conic-gradient(" + tranches.join(", ") + ")";
+        cercle.style.background = "conic-gradient(" + tranches.join(", ") + ")";
     } else if (tranches.length === 1) {
         cercle.style.background = tranches[0].split(" ")[0];
     } else {
         cercle.style.background = "#0000ff";
     }
-
     cercle.title = titres.join("\n");
 
     const centre = document.createElement("span");
-
-    centre.textContent = total;
-
+    centre.textContent = totalFois;
+    if (totalFois >= seuilCluster) {
+        centre.style.background = couleurSeuilCluster;
+        centre.style.color = couleurTexteContraste(couleurSeuilCluster);
+    }
     cercle.appendChild(centre);
+    planifierMajMaxCluster();
 
     return L.divIcon({
         html: cercle,
@@ -1129,33 +1541,20 @@ function creerIconeCluster(cluster) {
     });
 }
 
-
 function creerGroupeGlobal() {
-
-    if (!regrouperPoints) {
-        return L.layerGroup();
-    }
+    if (!regrouperPoints) return L.layerGroup();
 
     const groupe = L.markerClusterGroup({
-
         maxClusterRadius: 45,
-
         spiderfyOnMaxZoom: true,
-
         spiderfyDistanceMultiplier: 1.5,
-
+        spiderLegPolylineOptions: { opacity: 0 },
         showCoverageOnHover: true,
-
         zoomToBoundsOnClick: false,
-
         animate: true,
-
         animateAddingMarkers: true,
-
         removeOutsideVisibleBounds: false,
-
         iconCreateFunction: creerIconeCluster
-
     });
 
     groupe.on("clusterclick", function(e) {
@@ -1170,669 +1569,323 @@ function creerGroupeGlobal() {
         e.layer.zoomToBounds({padding: [20, 20]});
     });
 
-    return groupe;
-}
+    groupe.on("animationend spiderfied unspiderfied layeradd layerremove", planifierMajMaxCluster);
 
+    groupe.on("spiderfied", function(e) {
+        if (!e || !e.cluster || typeof e.cluster.getAllChildMarkers !== "function") return;
+        const enfants = e.cluster.getAllChildMarkers();
+        if (!e.cluster._spiderLegs) e.cluster._spiderLegs = [];
+        function mettreAJourPattesReelles() {
+            if (!e.cluster._spiderLegs) return;
+            e.cluster._spiderLegs.forEach(function(leg) {
+                if (map.hasLayer(leg)) map.removeLayer(leg);
+            });
+            e.cluster._spiderLegs = [];
+            enfants.forEach(function(m) {
+                const posReelle = m.positionReelle || m.getLatLng();
+                const posEclatee = m.getLatLng();
+                if (!posReelle || !posEclatee) return;
+                const leg = L.polyline([posReelle, posEclatee], {
+                    color: "#222", weight: 1.5, opacity: 0.75, interactive: false
+                }).addTo(map);
+                e.cluster._spiderLegs.push(leg);
+                const repereReel = L.circleMarker(posReelle, {
+                    radius: 3, color: "#222", weight: 1, fillColor: "#fff", fillOpacity: 0.9, interactive: false
+                }).addTo(map);
+                e.cluster._spiderLegs.push(repereReel);
+            });
+        }
+        mettreAJourPattesReelles();
+        e.cluster._majPattesReelles = mettreAJourPattesReelles;
+        map.on("zoomend moveend", mettreAJourPattesReelles);
+    });
 
-// Les groupes de regroupement ont addLayers / removeLayers ; le groupe
-// simple (regroupement désactivé) n'a que addLayer / removeLayer.
-function ajouterAuGroupe(groupe, marqueurs) {
-
-    if (groupe.addLayers) {
-        groupe.addLayers(marqueurs);
-    } else {
-        marqueurs.forEach(function(m) { groupe.addLayer(m); });
-    }
-}
-
-
-function retirerDuGroupe(groupe, marqueurs) {
-
-    if (groupe.removeLayers) {
-        groupe.removeLayers(marqueurs);
-    } else {
-        marqueurs.forEach(function(m) { groupe.removeLayer(m); });
-    }
-}
-
-
-let groupeGlobal = creerGroupeGlobal();
-
-map.addLayer(groupeGlobal);
-
-
-// Active ou désactive le regroupement
-function changerRegroupement(actif) {
-
-    replierSpirales();
-
-    regrouperPoints = actif;
-
-    const visibles = [];
-
-    couchesCSV.forEach(function(couche) {
-
-        if (couche.visible) {
-            couche.marqueurs.forEach(m => visibles.push(m));
+    groupe.on("unspiderfied", function(e) {
+        if (!e || !e.cluster) return;
+        if (e.cluster._majPattesReelles) {
+            map.off("zoomend moveend", e.cluster._majPattesReelles);
+            e.cluster._majPattesReelles = null;
+        }
+        if (e.cluster._spiderLegs) {
+            e.cluster._spiderLegs.forEach(function(leg) {
+                if (map.hasLayer(leg)) map.removeLayer(leg);
+            });
+            e.cluster._spiderLegs = [];
         }
     });
 
-    map.removeLayer(groupeGlobal);
-
-    groupeGlobal.clearLayers();
-
-    groupeGlobal = creerGroupeGlobal();
-
-    ajouterAuGroupe(groupeGlobal, visibles);
-
-    map.addLayer(groupeGlobal);
-
-    actualiserSpirales();
-
-    afficherInformation(
-        actif ? "Regroupement activé." : "Regroupement désactivé."
-    );
+    return groupe;
 }
 
+function ajouterAuGroupe(groupe, marqueurs) {
+    if (groupe.addLayers) groupe.addLayers(marqueurs);
+    else marqueurs.forEach(function(m) { groupe.addLayer(m); });
+    setTimeout(function() { mettreAJourMaxCluster(false); }, 50);
+}
 
-/* =====================================================
-   POINTS DE MÊME POSITION GPS SANS REGROUPEMENT
-   Quand le regroupement est désactivé, les points qui ont exactement
-   la même position (dans un même fichier ou entre fichiers) sont
-   disposés en cercle ou en spirale, chacun relié par un trait à sa
-   position GPS réelle. La disposition est refaite à chaque zoom.
-===================================================== */
+function retirerDuGroupe(groupe, marqueurs) {
+    if (groupe.removeLayers) groupe.removeLayers(marqueurs);
+    else marqueurs.forEach(function(m) { groupe.removeLayer(m); });
+    setTimeout(function() { mettreAJourMaxCluster(false); }, 50);
+}
+
+let groupeGlobal = creerGroupeGlobal();
+map.addLayer(groupeGlobal);
+
+function changerRegroupement(actif) {
+    replierSpirales();
+    regrouperPoints = actif;
+    const visibles = [];
+    couchesCSV.forEach(function(couche) {
+        if (couche.visible) couche.marqueurs.forEach(m => visibles.push(m));
+    });
+    map.removeLayer(groupeGlobal);
+    groupeGlobal.clearLayers();
+    groupeGlobal = creerGroupeGlobal();
+    ajouterAuGroupe(groupeGlobal, visibles);
+    map.addLayer(groupeGlobal);
+    actualiserSpirales();
+    afficherInformation(actif ? "Regroupement activé." : "Regroupement désactivé.");
+}
 
 let jambesSpirale = null;
 
-
-// Décalages en pixels : cercle jusqu'à 8 points, spirale au-delà
 function decalagesEnSpirale(nombre) {
-
     const decalages = [];
-
     if (nombre <= 8) {
-
         const rayon = nombre <= 3 ? 22 : 30;
-
         for (let i = 0; i < nombre; i++) {
-
             const angle = -Math.PI / 2 + i * 2 * Math.PI / nombre;
-
             decalages.push([rayon * Math.cos(angle), rayon * Math.sin(angle)]);
         }
-
         return decalages;
     }
-
     let angle = 0;
     let rayon = 34;
-
     for (let i = 0; i < nombre; i++) {
-
         decalages.push([rayon * Math.cos(angle), rayon * Math.sin(angle)]);
-
         angle += 26 / rayon;
-
         rayon = 34 + 4 * angle;
     }
-
     return decalages;
 }
 
-
-// Remet tous les points CSV à leur position GPS et efface les traits
 function replierSpirales() {
-
     if (jambesSpirale) {
-
         map.removeLayer(jambesSpirale);
-
         jambesSpirale = null;
     }
-
     couchesCSV.forEach(function(couche) {
-
         couche.marqueurs.forEach(function(marqueur) {
-
             if (marqueur.estSpirale) {
-
                 marqueur.setLatLng(marqueur.positionReelle);
-
                 marqueur.estSpirale = false;
             }
         });
     });
 }
 
-
-// Recalcule la disposition en spirale (sans effet si regroupement actif)
 function actualiserSpirales() {
-
     replierSpirales();
-
     if (regrouperPoints) return;
-
-    // Points affichés, classés par position GPS exacte
     const positions = new Map();
-
     couchesCSV.forEach(function(couche) {
-
         if (!couche.visible) return;
-
         couche.marqueurs.forEach(function(marqueur) {
-
-            const cle =
-                marqueur.positionReelle.lat.toFixed(6) + "," +
-                marqueur.positionReelle.lng.toFixed(6);
-
-            if (!positions.has(cle)) {
-                positions.set(cle, []);
-            }
-
+            const cle = marqueur.positionReelle.lat.toFixed(6) + "," + marqueur.positionReelle.lng.toFixed(6);
+            if (!positions.has(cle)) positions.set(cle, []);
             positions.get(cle).push(marqueur);
         });
     });
-
     const jambes = L.layerGroup();
-
     let nombreGroupes = 0;
-
     positions.forEach(function(liste) {
-
         if (liste.length < 2) return;
-
         nombreGroupes++;
-
         const reelle = liste[0].positionReelle;
-
         const centre = map.latLngToLayerPoint(reelle);
-
         const decalages = decalagesEnSpirale(liste.length);
-
         liste.forEach(function(marqueur, i) {
-
-            const cible = L.point(
-                centre.x + decalages[i][0],
-                centre.y + decalages[i][1]
-            );
-
-            // L'icône est dessinée décalée de la valeur de sa couche :
-            // on la compense pour que le repère apparaisse sur la cible
+            const cible = L.point(centre.x + decalages[i][0], centre.y + decalages[i][1]);
             const dx = marqueur.couche ? marqueur.couche.decalage : 0;
-
-            marqueur.setLatLng(
-                map.layerPointToLatLng(L.point(cible.x - dx, cible.y))
-            );
-
+            marqueur.setLatLng(map.layerPointToLatLng(L.point(cible.x - dx, cible.y)));
             marqueur.estSpirale = true;
-
             L.polyline([reelle, map.layerPointToLatLng(cible)], {
-                color: "#333",
-                weight: 1.5,
-                opacity: 0.7,
-                interactive: false
+                color: "#333", weight: 1.5, opacity: 0.7, interactive: false
             }).addTo(jambes);
         });
-
         L.circleMarker(reelle, {
-            radius: 3,
-            color: "#333",
-            weight: 1,
-            fillColor: "#333",
-            fillOpacity: 1,
-            interactive: false
+            radius: 3, color: "#333", weight: 1, fillColor: "#333", fillOpacity: 1, interactive: false
         }).addTo(jambes);
     });
-
     if (nombreGroupes > 0) {
-
         jambes.addTo(map);
-
         jambesSpirale = jambes;
     }
 }
 
+map.on("zoomend", function() {
+    const z = map.getZoom();
+    const zoomChange = z !== dernierZoomConnu;
+    dernierZoomConnu = z;
+    actualiserSpirales();
+    planifierMajMaxCluster(zoomChange);
+});
 
-map.on("zoomend", actualiserSpirales);
-
-
-/* =====================================================
-   GROUPE DES POINTS MANUELS
-===================================================== */
+map.on("moveend", function() {
+    actualiserSpirales();
+    planifierMajMaxCluster(false);
+});
 
 const pointsManuels = L.featureGroup().addTo(map);
-
-
-/* =====================================================
-   VARIABLES
-===================================================== */
-
 let couchesCSV = [];
-
 let prochainId = 1;
-
 let afficherNomsManuels = false;
-
 let afficherNomsCSV = false;
 
-
-/* =====================================================
-   OUTILS CSV
-===================================================== */
-
 function nettoyerTexte(valeur) {
-
-    if (valeur === null || valeur === undefined) {
-        return "";
-    }
-
+    if (valeur === null || valeur === undefined) return "";
     return String(valeur).trim().replace(/^\uFEFF/, "");
 }
 
-
 function normaliserNom(nom) {
-
-    return nettoyerTexte(nom)
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/g, "");
+    return nettoyerTexte(nom).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 }
 
-
 function obtenirChamp(ligne, noms) {
-
     const cles = Object.keys(ligne);
-
     for (const nom of noms) {
-
         const recherche = normaliserNom(nom);
-
-        const cle = cles.find(
-            k => normaliserNom(k) === recherche
-        );
-
-        if (cle !== undefined) {
-            return ligne[cle];
-        }
+        const cle = cles.find(k => normaliserNom(k) === recherche);
+        if (cle !== undefined) return ligne[cle];
     }
-
     return null;
 }
 
-
-/* =====================================================
-   CONVERSION DES COULEURS
-===================================================== */
-
 function convertirCouleur(couleur) {
-
     if (!couleur) return "blue";
-
     const c = nettoyerTexte(couleur).toLowerCase();
-
     const couleurs = {
-
-        "vert": "green",
-        "verte": "green",
-        "green": "green",
-
-        "rouge": "red",
-        "red": "red",
-
-        "bleu": "blue",
-        "bleue": "blue",
-        "blue": "blue",
-
-        "jaune": "yellow",
-        "yellow": "yellow",
-
-        "noir": "black",
-        "noire": "black",
-        "black": "black",
-
-        "blanc": "white",
-        "blanche": "white",
-        "white": "white",
-
+        "vert": "green", "verte": "green", "green": "green",
+        "rouge": "red", "red": "red",
+        "bleu": "blue", "bleue": "blue", "blue": "blue",
+        "jaune": "yellow", "yellow": "yellow",
+        "noir": "black", "noire": "black", "black": "black",
+        "blanc": "white", "blanche": "white", "white": "white",
         "orange": "orange",
-
-        "violet": "purple",
-        "violette": "purple",
-        "purple": "purple",
-
+        "violet": "purple", "violette": "purple", "purple": "purple",
         "magenta": "magenta",
-
-        "gris": "gray",
-        "grise": "gray",
-        "gray": "gray"
+        "gris": "gray", "grise": "gray", "gray": "gray"
     };
-
     return couleurs[c] || c;
 }
 
-
-/* =====================================================
-   CONVERSION DES COORDONNÉES ANGULAIRES
-===================================================== */
-
 function convertirAngle(valeur, type) {
-
-    if (valeur === null || valeur === undefined) {
-        return NaN;
-    }
-
-    let texte = nettoyerTexte(valeur)
-        .toUpperCase()
-        .replace(/,/g, ".");
-
+    if (valeur === null || valeur === undefined) return NaN;
+    let texte = nettoyerTexte(valeur).toUpperCase().replace(/,/g, ".");
     if (!texte) return NaN;
-
     let signe = 1;
-
-    if (/[SW]/.test(texte)) {
-        signe = -1;
-    }
-
+    if (/[SW]/.test(texte)) signe = -1;
     texte = texte.replace(/[NSEW]/g, " ");
-
     const nombres = texte.match(/[-+]?\d+(?:\.\d+)?/g);
-
-    if (!nombres || nombres.length === 0) {
-        return NaN;
-    }
-
+    if (!nombres || nombres.length === 0) return NaN;
     if (nombres.length === 1) {
-
         let resultat = parseFloat(nombres[0]);
-
-        if (/[SW]/.test(nettoyerTexte(valeur).toUpperCase())) {
-            resultat = -Math.abs(resultat);
-        }
-
+        if (/[SW]/.test(nettoyerTexte(valeur).toUpperCase())) resultat = -Math.abs(resultat);
         return resultat;
     }
-
     const degres = Math.abs(parseFloat(nombres[0]));
-    const minutes = nombres.length >= 2
-        ? Math.abs(parseFloat(nombres[1]))
-        : 0;
-    const secondes = nombres.length >= 3
-        ? Math.abs(parseFloat(nombres[2]))
-        : 0;
-
-    if (minutes >= 60 || secondes >= 60) {
-        return NaN;
-    }
-
+    const minutes = nombres.length >= 2 ? Math.abs(parseFloat(nombres[1])) : 0;
+    const secondes = nombres.length >= 3 ? Math.abs(parseFloat(nombres[2])) : 0;
+    if (minutes >= 60 || secondes >= 60) return NaN;
     const resultat = (degres + minutes / 60 + secondes / 3600) * signe;
-
-    if (type === "latitude" && Math.abs(resultat) > 90) {
-        return NaN;
-    }
-
-    if (type === "longitude" && Math.abs(resultat) > 180) {
-        return NaN;
-    }
-
+    if (type === "latitude" && Math.abs(resultat) > 90) return NaN;
+    if (type === "longitude" && Math.abs(resultat) > 180) return NaN;
     return resultat;
 }
 
-
-/* =====================================================
-   DÉTECTION AUTOMATIQUE DU SYSTÈME
-===================================================== */
-
 function detecterSysteme(lat, lon) {
-
     const latTexte = nettoyerTexte(lat);
     const lonTexte = nettoyerTexte(lon);
-
     const latitude = parseFloat(latTexte.replace(",", "."));
     const longitude = parseFloat(lonTexte.replace(",", "."));
-
-    if (
-        Number.isFinite(latitude) &&
-        Number.isFinite(longitude) &&
-        Math.abs(latitude) <= 90 &&
-        Math.abs(longitude) <= 180
-    ) {
-
-        if (
-            /[°'"]/.test(latTexte) ||
-            /[°'"]/.test(lonTexte) ||
-            /[NSEW]/i.test(latTexte) ||
-            /[NSEW]/i.test(lonTexte)
-        ) {
-            return "ANGULAIRE";
-        }
-
+    if (Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180) {
+        if (/[°'"]/.test(latTexte) || /[°'"]/.test(lonTexte) || /[NSEW]/i.test(latTexte) || /[NSEW]/i.test(lonTexte)) return "ANGULAIRE";
         return "DD";
     }
-
-    if (
-        Number.isFinite(longitude) &&
-        Number.isFinite(latitude) &&
-        longitude > 100000 &&
-        longitude < 1300000 &&
-        latitude > 5000000
-    ) {
-        return "EPSG:2154";
-    }
-
-    if (
-        Number.isFinite(longitude) &&
-        Number.isFinite(latitude) &&
-        longitude > 100000 &&
-        longitude < 1300000 &&
-        latitude > 1500000 &&
-        latitude < 4000000
-    ) {
-        return "EPSG:27572";
-    }
-
+    if (Number.isFinite(longitude) && Number.isFinite(latitude) && longitude > 100000 && longitude < 1300000 && latitude > 5000000) return "EPSG:2154";
+    if (Number.isFinite(longitude) && Number.isFinite(latitude) && longitude > 100000 && longitude < 1300000 && latitude > 1500000 && latitude < 4000000) return "EPSG:27572";
     return "INCONNU";
 }
 
-
-/* =====================================================
-   CONVERSION EN WGS84
-===================================================== */
-
 function convertirCoordonnees(ligne) {
-
-    const lat = obtenirChamp(
-        ligne,
-        ["latitude", "lat", "y", "nord", "northing"]
-    );
-
-    const lon = obtenirChamp(
-        ligne,
-        ["longitude", "lon", "long", "lng", "x", "est", "easting"]
-    );
-
-    if (lat === null || lon === null) {
-        return null;
-    }
-
+    const lat = obtenirChamp(ligne, ["latitude", "lat", "y", "nord", "northing"]);
+    const lon = obtenirChamp(ligne, ["longitude", "lon", "long", "lng", "x", "est", "easting"]);
+    if (lat === null || lon === null) return null;
     const systeme = detecterSysteme(lat, lon);
-
-    if (
-        systeme === "EPSG:2154" ||
-        systeme === "EPSG:27572"
-    ) {
-
-        const x = parseFloat(
-            nettoyerTexte(lon).replace(",", ".")
-        );
-
-        const y = parseFloat(
-            nettoyerTexte(lat).replace(",", ".")
-        );
-
-        if (!Number.isFinite(x) || !Number.isFinite(y)) {
-            return null;
-        }
-
+    if (systeme === "EPSG:2154" || systeme === "EPSG:27572") {
+        const x = parseFloat(nettoyerTexte(lon).replace(",", "."));
+        const y = parseFloat(nettoyerTexte(lat).replace(",", "."));
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
         try {
-
-            const resultat = proj4(
-                systeme,
-                "EPSG:4326",
-                [x, y]
-            );
-
-            if (
-                !Number.isFinite(resultat[0]) ||
-                !Number.isFinite(resultat[1])
-            ) {
-                return null;
-            }
-
-            return {
-                latitude: resultat[1],
-                longitude: resultat[0],
-                systeme: systeme
-            };
-
+            const resultat = proj4(systeme, "EPSG:4326", [x, y]);
+            if (!Number.isFinite(resultat[0]) || !Number.isFinite(resultat[1])) return null;
+            return {latitude: resultat[1], longitude: resultat[0], systeme: systeme};
         } catch (erreur) {
-
-            console.error("Erreur de projection :", erreur);
-
             return null;
         }
     }
-
-    if (systeme === "INCONNU") {
-        return null;
-    }
-
+    if (systeme === "INCONNU") return null;
     const latitude = convertirAngle(lat, "latitude");
     const longitude = convertirAngle(lon, "longitude");
-
-    if (
-        !Number.isFinite(latitude) ||
-        !Number.isFinite(longitude) ||
-        Math.abs(latitude) > 90 ||
-        Math.abs(longitude) > 180
-    ) {
-        return null;
-    }
-
-    return {
-        latitude: latitude,
-        longitude: longitude,
-        systeme: systeme
-    };
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
+    return {latitude: latitude, longitude: longitude, systeme: systeme};
 }
 
-
-/* =====================================================
-   OUTILS COMMUNS : RENOMMER / SUPPRIMER UN REPÈRE
-===================================================== */
-
-// Rend un titre cliquable : un clic le transforme en champ de saisie.
 function rendreNomEditable(titre, marqueur, nomParDefaut) {
-
     titre.className = "nom-editable";
     titre.title = "Cliquer pour renommer";
-
     titre.addEventListener("click", function(ev) {
-
-        // Le titre est retiré de la page pendant ce clic : sans ceci,
-        // Leaflet ne reconnaît plus qu'il vient de l'étiquette, le
-        // prend pour un clic sur la carte et ferme l'étiquette.
         ev.stopPropagation();
-
         const champ = document.createElement("input");
-
         champ.type = "text";
         champ.className = "champ-nom";
         champ.value = titre.textContent;
-
         let termine = false;
-
         function terminer(valider) {
-
             if (termine) return;
-
             termine = true;
-
             if (valider) {
-
                 const nouveauNom = champ.value.trim() || nomParDefaut;
-
                 titre.textContent = nouveauNom;
-
                 marqueur.donneesSauvegarde.nom = nouveauNom;
-
-                // Infobulle native du repère
                 marqueur.options.title = nouveauNom;
-
                 const element = marqueur.getElement();
-
-                if (element) {
-                    element.title = nouveauNom;
-                }
-
+                if (element) element.title = nouveauNom;
                 mettreAJourEtiquette(marqueur);
-
+                if (groupeGlobal.refreshClusters) groupeGlobal.refreshClusters();
                 afficherInformation("Point renommé : " + nouveauNom);
             }
-
             champ.replaceWith(titre);
         }
-
-        // Empêche la carte de réagir aux touches tapées (+, -, flèches)
         champ.addEventListener("keydown", function(ev) {
-
             ev.stopPropagation();
-
-            if (ev.key === "Enter") {
-                terminer(true);
-            } else if (ev.key === "Escape") {
-                terminer(false);
-            }
+            if (ev.key === "Enter") terminer(true);
+            else if (ev.key === "Escape") terminer(false);
         });
-
-        champ.addEventListener("blur", function() {
-            terminer(true);
-        });
-
+        champ.addEventListener("blur", function() { terminer(true); });
         titre.replaceWith(champ);
-
         champ.focus();
         champ.select();
     });
 }
 
-
-// Affiche ou masque le nom d'un repère à côté de lui, selon la case
-// cochée pour sa catégorie (repère CSV ou repère manuel).
 function mettreAJourEtiquette(marqueur) {
-
-    let afficher;
-
-    if (marqueur.estCSV) {
-
-        afficher = marqueur.couche
-            ? marqueur.couche.afficherNoms
-            : afficherNomsCSV;
-
-    } else {
-
-        afficher = afficherNomsManuels;
-    }
-
+    let afficher = marqueur.estCSV ? (marqueur.couche ? marqueur.couche.afficherNoms : afficherNomsCSV) : afficherNomsManuels;
     marqueur.unbindTooltip();
-
     if (!afficher) return;
-
     const texte = document.createElement("span");
-
     texte.textContent = (marqueur.donneesSauvegarde || {}).nom || "";
-
     marqueur.bindTooltip(texte, {
         permanent: true,
         direction: "right",
@@ -1841,1673 +1894,1434 @@ function mettreAJourEtiquette(marqueur) {
     });
 }
 
-
 function changerAffichageNoms(type, afficher) {
-
     if (type === "csv") {
-
         afficherNomsCSV = afficher;
-
         couchesCSV.forEach(function(couche) {
-
             couche.afficherNoms = afficher;
-
             couche.marqueurs.forEach(mettreAJourEtiquette);
         });
-
         actualiserListeCouches();
-
     } else {
-
         afficherNomsManuels = afficher;
-
         pointsManuels.eachLayer(mettreAJourEtiquette);
     }
 }
 
-
-// Supprime un repère, qu'il vienne d'un CSV ou ait été ajouté à la main.
 function supprimerMarqueur(marqueur) {
-
     const nom = (marqueur.donneesSauvegarde || {}).nom || "Point";
-
     if (marqueur.couche) {
-
         groupeGlobal.removeLayer(marqueur);
-
         const index = marqueur.couche.marqueurs.indexOf(marqueur);
-
-        if (index !== -1) {
-            marqueur.couche.marqueurs.splice(index, 1);
-        }
-
+        if (index !== -1) marqueur.couche.marqueurs.splice(index, 1);
         actualiserListeCouches();
-
         actualiserSpirales();
-
     } else {
-
         pointsManuels.removeLayer(marqueur);
     }
-
     afficherInformation("Point supprimé : " + nom);
 }
 
-
-/* =====================================================
-   CRÉATION DES MARQUEURS CSV
-===================================================== */
-
-// Pastille d'un point CSV de la couleur demandée.
-// Les couches suivantes sont décalées de quelques pixels (le décalage
-// est celui de la couche) : si des points de deux fichiers sont au même
-// endroit, on voit les deux pastilles côte à côte au lieu d'une seule.
 function creerIconeCSV(couleur, couche) {
-
     const dx = couche ? couche.decalage : 0;
-
     return L.divIcon({
-
         className: "",
-
-        html:
-            '<div class="point-csv" style="' +
-            'background:' + couleur + '"></div>',
-
+        html: '<div class="point-csv" style="background:' + couleur + '"></div>',
         iconSize: [16, 16],
-
         iconAnchor: [8 - dx, 8],
-
         tooltipAnchor: [dx, 0],
-
         popupAnchor: [dx, 0]
-
     });
 }
 
-
-// Rang 0 : position exacte ; puis +1, -1, +2, -2... (en pas de 10 px)
 function decalagePourRang(rang) {
-
     if (rang === 0) return 0;
-
     const pas = rang % 2 === 1 ? (rang + 1) / 2 : -(rang / 2);
-
     return pas * 10;
 }
 
-
 function premierRangLibre() {
-
     const pris = new Set(couchesCSV.map(c => c.rang));
-
     let rang = 0;
-
     while (pris.has(rang)) rang++;
-
     return rang;
 }
 
-
 function creerMarqueur(ligne, coordonnees, nomFichier, couche) {
+    const hitsBrut = obtenirChamp(ligne, ["hits", "hit", "nb", "nombre", "count", "fois"]);
+    const nomBrut = obtenirChamp(ligne, ["nom", "name", "libelle", "lieu"]);
+    const nom = nomBrut || (hitsBrut !== null && nettoyerTexte(hitsBrut) !== "" ? nettoyerTexte(hitsBrut) : "Point sans nom");
+    const description = obtenirChamp(ligne, ["description", "commentaire", "details"]) || "";
+    const couleur = convertirCouleur(obtenirChamp(ligne, ["couleur", "color"]));
 
-    const nom = obtenirChamp(
-        ligne,
-        ["nom", "name", "libelle", "lieu"]
-    ) || "Point sans nom";
-
-    const description = obtenirChamp(
-        ligne,
-        ["description", "commentaire", "details"]
-    ) || "";
-
-    const couleur = convertirCouleur(
-        obtenirChamp(ligne, ["couleur", "color"])
-    );
-
-    const marqueur = L.marker(
-        [
-            coordonnees.latitude,
-            coordonnees.longitude
-        ],
-        {
-            icon: creerIconeCSV(couleur, couche),
-            title: nom
-        }
-    );
-
-    // Position GPS réelle (le repère peut être déplacé à l'écran
-    // quand il est disposé en spirale)
-    marqueur.positionReelle = L.latLng(
-        coordonnees.latitude,
-        coordonnees.longitude
-    );
+    const marqueur = L.marker([coordonnees.latitude, coordonnees.longitude], {
+        icon: creerIconeCSV(couleur, couche),
+        title: nom
+    });
+    marqueur.positionReelle = L.latLng(coordonnees.latitude, coordonnees.longitude);
 
     const contenu = document.createElement("div");
-
     const titre = document.createElement("strong");
     titre.textContent = nom;
-
     const texteDescription = document.createElement("p");
     texteDescription.textContent = description;
-
     const texteFichier = document.createElement("small");
     texteFichier.textContent = "Fichier : " + nomFichier;
-
     const texteCoordonnees = document.createElement("small");
-    texteCoordonnees.textContent =
-        "Coordonnées : " +
-        coordonnees.latitude.toFixed(6) + ", " +
-        coordonnees.longitude.toFixed(6);
+    texteCoordonnees.textContent = "Coordonnées : " + coordonnees.latitude.toFixed(6) + ", " + coordonnees.longitude.toFixed(6);
 
     contenu.appendChild(titre);
     contenu.appendChild(texteDescription);
     contenu.appendChild(texteFichier);
     contenu.appendChild(document.createElement("br"));
     contenu.appendChild(texteCoordonnees);
-
     marqueur.bindPopup(contenu);
 
-    // Données conservées pour la sauvegarde
     marqueur.donneesSauvegarde = {
         nom: nom,
+        hits: hitsBrut !== null ? nettoyerTexte(hitsBrut) : null,
         description: description,
         couleur: couleur,
         fichier: nomFichier
     };
-
     marqueur.estCSV = true;
 
-    // Palette pour changer la couleur du point (elle est refaite à
-    // chaque ouverture : la couleur a pu changer via la couche)
     const zonePalette = document.createElement("div");
-
     zonePalette.appendChild(creerPaletteCouleurs(marqueur));
-
     contenu.appendChild(zonePalette);
-
     marqueur.on("popupopen", function() {
         zonePalette.replaceChildren(creerPaletteCouleurs(marqueur));
     });
 
     mettreAJourEtiquette(marqueur);
-
     rendreNomEditable(titre, marqueur, "Point sans nom");
 
-    // Clic droit sur le repère : menu (suppression)
     marqueur.on("contextmenu", function(e) {
-        ouvrirMenuContextuel(
-            e,
-            (marqueur.donneesSauvegarde || {}).nom || "Point",
-            [{
-                texte: "Supprimer ce repère",
-                action: function() {
-                    supprimerMarqueur(marqueur);
-                }
-            }]
-        );
+        ouvrirMenuContextuel(e, (marqueur.donneesSauvegarde || {}).nom || "Point", [{
+            texte: "Supprimer ce repère",
+            action: function() { supprimerMarqueur(marqueur); }
+        }]);
     });
 
     return marqueur;
 }
 
-
-/* =====================================================
-   IMPORT D'UN FICHIER CSV
-===================================================== */
-
-function importerUnFichier(fichier) {
-
-    Papa.parse(fichier, {
-
-        header: true,
-
-        skipEmptyLines: true,
-
-        transformHeader: function(header) {
-            return nettoyerTexte(header);
-        },
-
-        complete: function(resultat) {
-
-            const donnees = resultat.data;
-
-            const couche = {
-
-                id: prochainId++,
-
-                nom: fichier.name,
-
-                marqueurs: [],
-
-                visible: true,
-
-                afficherNoms: afficherNomsCSV,
-
-                erreurs: 0,
-
-                systemes: {},
-
-                rang: premierRangLibre(),
-
-                decalage: 0
-
-            };
-
-            couche.decalage = decalagePourRang(couche.rang);
-
-            const nouveauxManuels = [];
-
-            donnees.forEach(function(ligne) {
-
-                const coordonnees = convertirCoordonnees(ligne);
-
-                if (!coordonnees) {
-
-                    couche.erreurs++;
-
-                    return;
-                }
-
-                // Colonne « type » = manuel : point ajouté comme si
-                // l'utilisateur l'avait placé à la main
-                const typeLigne = normaliserNom(
-                    obtenirChamp(ligne, ["type"])
-                );
-
-                if (typeLigne === "manuel") {
-
-                    const pointManuel = creerPointManuel(
-                        coordonnees.latitude,
-                        coordonnees.longitude,
-                        obtenirChamp(
-                            ligne,
-                            ["nom", "name", "libelle", "lieu"]
-                        ) || "Point manuel",
-                        obtenirChamp(
-                            ligne,
-                            ["description", "commentaire", "details"]
-                        ) || "",
-                        convertirCouleur(
-                            obtenirChamp(ligne, ["couleur", "color"])
-                        )
-                    );
-
-                    nouveauxManuels.push(pointManuel);
-
-                    return;
-                }
-
-                const marqueur = creerMarqueur(
-                    ligne,
-                    coordonnees,
-                    fichier.name,
-                    couche
-                );
-
-                marqueur.couche = couche;
-
-                couche.marqueurs.push(marqueur);
-
-                couche.systemes[coordonnees.systeme] =
-                    (couche.systemes[coordonnees.systeme] || 0) + 1;
-
-            });
-
-            if (
-                couche.marqueurs.length === 0 &&
-                nouveauxManuels.length === 0
-            ) {
-
-                alert(
-                    "Aucun point valide dans le fichier " +
-                    fichier.name +
-                    ". Vérifie les colonnes et les coordonnées."
-                );
-
-                return;
-            }
-
-            // Une couche n'est créée que s'il y a des points CSV
-            if (couche.marqueurs.length > 0) {
-
-                couchesCSV.push(couche);
-
-                couche.couleurAffichee = couleurPourCarre(couche);
-
-                ajouterAuGroupe(groupeGlobal, couche.marqueurs);
-
-                actualiserListeCouches();
-            }
-
-            const limites = L.featureGroup(
-                couche.marqueurs.concat(nouveauxManuels)
-            ).getBounds();
-
-            if (limites.isValid()) {
-                map.fitBounds(limites, {padding: [30, 30]});
-            }
-
-            actualiserSpirales();
-
-            afficherInformation(
-                fichier.name +
-                " : " +
-                couche.marqueurs.length +
-                " points CSV et " +
-                nouveauxManuels.length +
-                " points manuels importés. " +
-                couche.erreurs +
-                " lignes ignorées."
-            );
-
-            console.log(
-                "Import terminé :",
-                fichier.name,
-                couche.systemes
-            );
-
-        },
-
-        error: function(erreur) {
-
-            alert(
-                "Erreur de lecture du fichier : " +
-                fichier.name
-            );
-
-            console.error(erreur);
-
-        }
-
-    });
-
+function nomCoucheDepuisFichier(nomFichier) {
+    const sansChemin = String(nomFichier || "").split(/[\\/]/).pop().trim();
+    if (!sansChemin) return "Couche";
+    const sansExtension = sansChemin.replace(/\.[^.]+$/, "").trim();
+    return sansExtension || sansChemin;
 }
 
-
-/* =====================================================
-   IMPORT AUTOMATIQUE DES FICHIERS SÉLECTIONNÉS
-===================================================== */
-
-document.getElementById("fichiersCSV").addEventListener(
-    "change",
-    function() {
-
-        const fichiers = Array.from(this.files || []);
-
-        if (fichiers.length === 0) {
-            return;
+function importerUnFichier(fichier) {
+    Papa.parse(fichier, {
+        header: true,
+        skipEmptyLines: true,
+        transformHeader: function(header) { return nettoyerTexte(header); },
+        complete: function(resultat) {
+            const donnees = resultat.data;
+            const couche = {
+                id: prochainId++,
+                nom: nomCoucheDepuisFichier(fichier.name),
+                marqueurs: [],
+                visible: true,
+                afficherNoms: afficherNomsCSV,
+                erreurs: 0,
+                systemes: {},
+                rang: premierRangLibre(),
+                decalage: 0
+            };
+            couche.decalage = decalagePourRang(couche.rang);
+            const nouveauxManuels = [];
+            donnees.forEach(function(ligne) {
+                const coordonnees = convertirCoordonnees(ligne);
+                if (!coordonnees) { couche.erreurs++; return; }
+                const typeLigne = normaliserNom(obtenirChamp(ligne, ["type"]));
+                if (typeLigne === "manuel") {
+                    const pointManuel = creerPointManuel(
+                        coordonnees.latitude, coordonnees.longitude,
+                        obtenirChamp(ligne, ["nom", "name", "libelle", "lieu"]) || "Point manuel",
+                        obtenirChamp(ligne, ["description", "commentaire", "details"]) || "",
+                        convertirCouleur(obtenirChamp(ligne, ["couleur", "color"]))
+                    );
+                    nouveauxManuels.push(pointManuel);
+                    return;
+                }
+                const marqueur = creerMarqueur(ligne, coordonnees, couche.nom, couche);
+                marqueur.couche = couche;
+                couche.marqueurs.push(marqueur);
+                couche.systemes[coordonnees.systeme] = (couche.systemes[coordonnees.systeme] || 0) + 1;
+            });
+            if (couche.marqueurs.length === 0 && nouveauxManuels.length === 0) {
+                alert("Aucun point valide dans le fichier " + fichier.name + ".");
+                return;
+            }
+            if (couche.marqueurs.length > 0) {
+                couchesCSV.push(couche);
+                couche.couleurAffichee = couleurPourCarre(couche);
+                ajouterAuGroupe(groupeGlobal, couche.marqueurs);
+                actualiserListeCouches();
+            }
+            const limites = L.featureGroup(couche.marqueurs.concat(nouveauxManuels)).getBounds();
+            if (limites.isValid()) map.fitBounds(limites, {padding: [30, 30]});
+            actualiserSpirales();
+            seuilManuel = false;
+            planifierMajMaxCluster(true);
+            afficherInformation(fichier.name + " : " + couche.marqueurs.length + " points CSV et " + nouveauxManuels.length + " points manuels importés.");
         }
+    });
+}
 
-        fichiers.forEach(function(fichier) {
-
-            importerUnFichier(fichier);
-
-        });
-
-        this.value = "";
-
-    }
-);
-
-
-/* =====================================================
-   GESTION DES COUCHES
-===================================================== */
+document.getElementById("fichiersCSV").addEventListener("change", function() {
+    const fichiers = Array.from(this.files || []);
+    if (fichiers.length === 0) return;
+    fichiers.forEach(importerUnFichier);
+    this.value = "";
+});
 
 function actualiserListeCouches() {
-
     const liste = document.getElementById("listeCouches");
-
     liste.innerHTML = "";
-
     if (couchesCSV.length === 0) {
-
-        liste.innerHTML =
-            '<p style="font-size:12px;color:#777">' +
-            'Aucun fichier importé.</p>';
-
+        liste.innerHTML = '<p style="font-size:12px;color:#777">Aucun fichier importé.</p>';
         return;
     }
-
     couchesCSV.forEach(function(couche) {
-
         const ligne = document.createElement("div");
-
         ligne.className = "couche";
-
         const caseVisible = document.createElement("input");
-
         caseVisible.type = "checkbox";
-
         caseVisible.checked = couche.visible;
-
-        caseVisible.onchange = function() {
-
-            changerVisibilite(couche.id, caseVisible.checked);
-
-        };
-
+        caseVisible.onchange = function() { changerVisibilite(couche.id, caseVisible.checked); };
         const nom = document.createElement("span");
-
         nom.className = "couche-nom";
-
-        nom.textContent =
-            couche.nom +
-            " (" + couche.marqueurs.length + ")";
-
+        nom.textContent = couche.nom + " (" + couche.marqueurs.length + ")";
         const supprimer = document.createElement("button");
-
         supprimer.className = "supprimer";
-
         supprimer.textContent = "✕";
-
-        supprimer.title = "Supprimer cette couche";
-
-        supprimer.onclick = function() {
-
-            supprimerCouche(couche.id);
-
-        };
-
+        supprimer.onclick = function() { supprimerCouche(couche.id); };
         const couleurCouche = document.createElement("input");
-
         couleurCouche.type = "color";
-
         couleurCouche.value = couleurPourCarre(couche);
-
-        couleurCouche.title =
-            "Choisir une couleur pour tous les points de cette couche";
-
-        couleurCouche.onchange = function() {
-
-            colorerCouche(couche.id, couleurCouche.value);
-
-        };
-
+        couleurCouche.onchange = function() { colorerCouche(couche.id, couleurCouche.value); };
         const optionNoms = document.createElement("label");
-
         optionNoms.className = "option-noms";
-
-        optionNoms.title =
-            "Afficher les noms des repères de cette couche";
-
         const caseNoms = document.createElement("input");
-
         caseNoms.type = "checkbox";
-
         caseNoms.checked = couche.afficherNoms;
-
         caseNoms.onchange = function() {
-
             couche.afficherNoms = caseNoms.checked;
-
             couche.marqueurs.forEach(mettreAJourEtiquette);
         };
-
         optionNoms.appendChild(caseNoms);
         optionNoms.appendChild(document.createTextNode("Noms"));
-
         ligne.appendChild(caseVisible);
         ligne.appendChild(nom);
         ligne.appendChild(optionNoms);
         ligne.appendChild(couleurCouche);
         ligne.appendChild(supprimer);
-
         liste.appendChild(ligne);
-
     });
-
 }
 
-
-// Convertit une couleur CSS (nom ou code) en #rrggbb, ou null si invalide
 function couleurEnHex(css) {
-
     const ctx = document.createElement("canvas").getContext("2d");
-
-    ctx.fillStyle = "#000000";
-    ctx.fillStyle = css;
-    const a = ctx.fillStyle;
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillStyle = css;
-    const b = ctx.fillStyle;
-
-    // Si les deux essais donnent la même valeur, la couleur est valide
+    ctx.fillStyle = "#000000"; ctx.fillStyle = css; const a = ctx.fillStyle;
+    ctx.fillStyle = "#ffffff"; ctx.fillStyle = css; const b = ctx.fillStyle;
     return (a === b && /^#[0-9a-f]{6}$/i.test(a)) ? a : null;
 }
 
-
-// Couleur à afficher dans le carré d'une couche : la couleur commune
-// à tous ses points s'ils sont identiques, sinon la dernière couleur
-// appliquée à la couche, sinon bleu.
 function couleurPourCarre(couche) {
-
-    const couleurs = new Set(
-        couche.marqueurs.map(m => m.donneesSauvegarde.couleur)
-    );
-
+    const couleurs = new Set(couche.marqueurs.map(m => m.donneesSauvegarde.couleur));
     if (couleurs.size === 1) {
-
         const hex = couleurEnHex(Array.from(couleurs)[0]);
-
         if (hex) return hex;
     }
-
     return couche.couleur || "#0000ff";
 }
 
-
 function colorerCouche(id, couleur) {
-
     const couche = couchesCSV.find(c => c.id === id);
-
     if (!couche) return;
-
     couche.couleur = couleur;
-
     couche.marqueurs.forEach(function(marqueur) {
-
         marqueur.setIcon(creerIconeCSV(couleur, couche));
-
         marqueur.donneesSauvegarde.couleur = couleur;
     });
-
     couche.couleurAffichee = couleurPourCarre(couche);
-
-    if (groupeGlobal.refreshClusters) {
-        groupeGlobal.refreshClusters();
-    }
-
-    afficherInformation(
-        "Couleur appliquée aux " + couche.marqueurs.length +
-        " points de " + couche.nom
-    );
+    if (groupeGlobal.refreshClusters) groupeGlobal.refreshClusters();
 }
-
 
 function changerVisibilite(id, visible) {
-
     const couche = couchesCSV.find(c => c.id === id);
-
     if (!couche) return;
-
     couche.visible = visible;
-
-    if (visible) {
-
-        ajouterAuGroupe(groupeGlobal, couche.marqueurs);
-
-    } else {
-
-        retirerDuGroupe(groupeGlobal, couche.marqueurs);
-
-    }
-
+    if (visible) ajouterAuGroupe(groupeGlobal, couche.marqueurs);
+    else retirerDuGroupe(groupeGlobal, couche.marqueurs);
     actualiserSpirales();
-
 }
-
 
 function supprimerCouche(id) {
-
     const index = couchesCSV.findIndex(c => c.id === id);
-
     if (index === -1) return;
-
     const couche = couchesCSV[index];
-
-    if (!confirm(
-        "Supprimer la couche « " + couche.nom + " » et ses " +
-        couche.marqueurs.length + " points ?"
-    )) {
-        return;
-    }
-
+    if (!confirm("Supprimer la couche « " + couche.nom + " » ?")) return;
     retirerDuGroupe(groupeGlobal, couche.marqueurs);
-
     couchesCSV.splice(index, 1);
-
     actualiserSpirales();
-
     actualiserListeCouches();
-
-    afficherInformation(
-        "Couche supprimée : " + couche.nom
-    );
-
 }
-
 
 function toutAfficher() {
-
-    couchesCSV.forEach(function(couche) {
-
-        couche.visible = true;
-
-        ajouterAuGroupe(groupeGlobal, couche.marqueurs);
-
-    });
-
-    actualiserSpirales();
-
-    actualiserListeCouches();
-
+    couchesCSV.forEach(function(couche) { couche.visible = true; ajouterAuGroupe(groupeGlobal, couche.marqueurs); });
+    actualiserSpirales(); actualiserListeCouches();
 }
-
 
 function toutMasquer() {
-
-    couchesCSV.forEach(function(couche) {
-
-        couche.visible = false;
-
-        retirerDuGroupe(groupeGlobal, couche.marqueurs);
-
-    });
-
-    actualiserSpirales();
-
-    actualiserListeCouches();
-
+    couchesCSV.forEach(function(couche) { couche.visible = false; retirerDuGroupe(groupeGlobal, couche.marqueurs); });
+    actualiserSpirales(); actualiserListeCouches();
 }
 
-
-/* =====================================================
-   POINTS MANUELS
-   CLIC DROIT SUR LA CARTE : AJOUTER
-   CLIC DROIT SUR LE REPÈRE : SUPPRIMER
-===================================================== */
-
-// Couleurs proposées pour les repères manuels
 const COULEURS_PALETTE = [
-    {css: "red", nom: "rouge"},
-    {css: "green", nom: "vert"},
-    {css: "blue", nom: "bleu"},
-    {css: "yellow", nom: "jaune"},
-    {css: "black", nom: "noir"},
-    {css: "white", nom: "blanc"},
-    {css: "orange", nom: "orange"},
-    {css: "purple", nom: "violet"},
-    {css: "magenta", nom: "magenta"},
+    {css: "red", nom: "rouge"}, {css: "green", nom: "vert"}, {css: "blue", nom: "bleu"},
+    {css: "yellow", nom: "jaune"}, {css: "black", nom: "noir"}, {css: "white", nom: "blanc"},
+    {css: "orange", nom: "orange"}, {css: "purple", nom: "violet"}, {css: "magenta", nom: "magenta"},
     {css: "gray", nom: "gris"}
 ];
 
-
-// Repère manuel : épingle de la couleur demandée
 function creerIconeManuel(couleur) {
-
     return L.divIcon({
-
         className: "",
-
-        html:
-            '<svg xmlns="http://www.w3.org/2000/svg" ' +
-            'width="25" height="41" viewBox="0 0 25 41">' +
-            '<path d="M12.5 0C5.6 0 0 5.6 0 12.5c0 9.4 12.5 28.5 ' +
-            '12.5 28.5S25 21.9 25 12.5C25 5.6 19.4 0 12.5 0z" ' +
-            'fill="' + couleur + '" stroke="#333" stroke-width="1.5"/>' +
-            '<circle cx="12.5" cy="12.5" r="4.5" fill="#fff"/></svg>',
-
-        iconSize: [25, 41],
-
-        iconAnchor: [12, 41],
-
-        popupAnchor: [1, -34],
-
-        tooltipAnchor: [16, -28]
+        html: '<svg xmlns="http://www.w3.org/2000/svg" width="25" height="41" viewBox="0 0 25 41"><path d="M12.5 0C5.6 0 0 5.6 0 12.5c0 9.4 12.5 28.5 12.5 28.5S25 21.9 25 12.5C25 5.6 19.4 0 12.5 0z" fill="' + couleur + '" stroke="#333" stroke-width="1.5"/><circle cx="12.5" cy="12.5" r="4.5" fill="#fff"/></svg>',
+        iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [16, -28]
     });
 }
 
-
-// Palette de choix de la couleur d'un repère manuel
 function creerPaletteCouleurs(marqueur) {
-
     const palette = document.createElement("div");
-
     palette.className = "palette-couleurs";
-
     const boutons = [];
-
     function appliquer(css, nomAffiche) {
-
-        marqueur.setIcon(
-            marqueur.estCSV
-                ? creerIconeCSV(css, marqueur.couche)
-                : creerIconeManuel(css)
-        );
-
+        marqueur.setIcon(marqueur.estCSV ? creerIconeCSV(css, marqueur.couche) : creerIconeManuel(css));
         marqueur.donneesSauvegarde.couleur = css;
-
-        boutons.forEach(function(bouton) {
-            bouton.classList.toggle(
-                "choisie",
-                bouton.dataset.couleur === css
-            );
-        });
-
+        boutons.forEach(function(bouton) { bouton.classList.toggle("choisie", bouton.dataset.couleur === css); });
         afficherInformation("Couleur modifiée : " + nomAffiche);
     }
-
     COULEURS_PALETTE.forEach(function(c) {
-
         const bouton = document.createElement("button");
-
-        bouton.type = "button";
-        bouton.className = "choix-couleur";
-        bouton.style.background = c.css;
-        bouton.title = c.nom;
-        bouton.dataset.couleur = c.css;
-
-        if (c.css === marqueur.donneesSauvegarde.couleur) {
-            bouton.classList.add("choisie");
-        }
-
-        bouton.addEventListener("click", function() {
-            appliquer(c.css, c.nom);
-        });
-
-        boutons.push(bouton);
-        palette.appendChild(bouton);
+        bouton.type = "button"; bouton.className = "choix-couleur"; bouton.style.background = c.css;
+        bouton.title = c.nom; bouton.dataset.couleur = c.css;
+        if (c.css === marqueur.donneesSauvegarde.couleur) bouton.classList.add("choisie");
+        bouton.addEventListener("click", function() { appliquer(c.css, c.nom); });
+        boutons.push(bouton); palette.appendChild(bouton);
     });
-
-    // Couleur libre
     const libre = document.createElement("input");
-
-    libre.type = "color";
-    libre.value = "#0000ff";
-
-    if (/^#[0-9a-f]{6}$/i.test(marqueur.donneesSauvegarde.couleur)) {
-        libre.value = marqueur.donneesSauvegarde.couleur;
-    }
-    libre.title = "Autre couleur";
-
-    libre.addEventListener("change", function() {
-        appliquer(libre.value, libre.value);
-    });
-
+    libre.type = "color"; libre.value = "#0000ff";
+    if (/^#[0-9a-f]{6}$/i.test(marqueur.donneesSauvegarde.couleur)) libre.value = marqueur.donneesSauvegarde.couleur;
+    libre.addEventListener("change", function() { appliquer(libre.value, libre.value); });
     palette.appendChild(libre);
-
     return palette;
 }
 
-
 function creerContenuPopupManuel(marqueur, latitude, longitude) {
-
     const contenu = document.createElement("div");
-
     const titre = document.createElement("strong");
-
     titre.textContent = marqueur.donneesSauvegarde.nom;
-
     rendreNomEditable(titre, marqueur, "Point manuel");
-
     const coordonnees = document.createElement("div");
-
-    coordonnees.innerHTML =
-        "Latitude : " + latitude.toFixed(6) + "<br>" +
-        "Longitude : " + longitude.toFixed(6);
-
-    contenu.appendChild(titre);
-    contenu.appendChild(coordonnees);
-    contenu.appendChild(creerPaletteCouleurs(marqueur));
-
+    coordonnees.innerHTML = "Latitude : " + latitude.toFixed(6) + "<br>Longitude : " + longitude.toFixed(6);
+    contenu.appendChild(titre); contenu.appendChild(coordonnees); contenu.appendChild(creerPaletteCouleurs(marqueur));
     return contenu;
 }
 
-
-// Crée un point manuel, exactement comme si l'utilisateur l'avait
-// ajouté par clic droit (utilisé aussi à l'import des lignes
-// dont la colonne « type » vaut « manuel »).
 function creerPointManuel(latitude, longitude, nom, description, couleur) {
-
-    const marqueur = L.marker(
-        [latitude, longitude],
-        {icon: creerIconeManuel(couleur)}
-    );
-
-    marqueur.donneesSauvegarde = {
-        nom: nom,
-        description: description,
-        couleur: couleur
-    };
-
-    marqueur.bindPopup(
-        creerContenuPopupManuel(marqueur, latitude, longitude)
-    );
-
-    // Clic droit sur le repère lui-même : menu (suppression)
+    const marqueur = L.marker([latitude, longitude], {icon: creerIconeManuel(couleur)});
+    marqueur.donneesSauvegarde = {nom: nom, description: description, couleur: couleur};
+    marqueur.bindPopup(creerContenuPopupManuel(marqueur, latitude, longitude));
     marqueur.on("contextmenu", function(e) {
-        ouvrirMenuContextuel(
-            e,
-            (marqueur.donneesSauvegarde || {}).nom || "Point",
-            [{
-                texte: "Supprimer ce repère",
-                action: function() {
-                    supprimerMarqueur(marqueur);
-                }
-            }]
-        );
+        ouvrirMenuContextuel(e, (marqueur.donneesSauvegarde || {}).nom || "Point", [{
+            texte: "Supprimer ce repère",
+            action: function() { supprimerMarqueur(marqueur); }
+        }]);
     });
-
     mettreAJourEtiquette(marqueur);
-
     pointsManuels.addLayer(marqueur);
-
     return marqueur;
 }
 
-
-// Ajout d'un point manuel à l'endroit choisi
 function ajouterRepereIci(latlng) {
-
-    const latitude = latlng.lat;
-    const longitude = latlng.lng;
-
-    creerPointManuel(latitude, longitude, "Point manuel", "", "blue");
-
-    afficherInformation(
-        "Point ajouté : " +
-        latitude.toFixed(6) + ", " +
-        longitude.toFixed(6)
-    );
+    creerPointManuel(latlng.lat, latlng.lng, "Point manuel", "", "blue");
+    afficherInformation("Point ajouté : " + latlng.lat.toFixed(6) + ", " + latlng.lng.toFixed(6));
 }
 
-
-// Copie « latitude, longitude » dans le presse-papiers
 function copierCoordonnees(latlng) {
-
     const texte = latlng.lat.toFixed(6) + ", " + latlng.lng.toFixed(6);
-
-    function succes() {
-        afficherInformation("Coordonnées copiées : " + texte);
-    }
-
-    function secours() {
-
-        // Méthode de repli (page ouverte hors contexte sécurisé)
-        const zone = document.createElement("textarea");
-
-        zone.value = texte;
-        zone.style.position = "fixed";
-        zone.style.opacity = "0";
-
-        document.body.appendChild(zone);
-        zone.select();
-
-        let reussi = false;
-
-        try {
-            reussi = document.execCommand("copy");
-        } catch (erreur) {
-            reussi = false;
-        }
-
-        document.body.removeChild(zone);
-
-        afficherInformation(
-            reussi
-                ? "Coordonnées copiées : " + texte
-                : "Copie impossible. Coordonnées : " + texte
-        );
-    }
-
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texte).then(succes, secours);
-    } else {
-        secours();
+        navigator.clipboard.writeText(texte).then(function() { afficherInformation("Coordonnées copiées : " + texte); });
     }
 }
 
-
-// Menu contextuel du clic droit sur la carte
 let menuContextuel = null;
-
 function fermerMenuContextuel() {
-
-    if (menuContextuel) {
-        menuContextuel.remove();
-        menuContextuel = null;
-    }
+    if (menuContextuel) { menuContextuel.remove(); menuContextuel = null; }
 }
 
-// Ouvre le menu contextuel à l'endroit du clic.
-// entete : texte affiché en haut ; entrees : [{texte, action}]
 function ouvrirMenuContextuel(e, entete, entrees) {
-
     if (e.originalEvent) e.originalEvent.preventDefault();
-
     fermerMenuContextuel();
-
     const menu = document.createElement("div");
-
     menu.id = "menu-contextuel";
-
     const titre = document.createElement("div");
-
-    titre.className = "menu-coordonnees";
-    titre.textContent = entete;
-
+    titre.className = "menu-coordonnees"; titre.textContent = entete;
     menu.appendChild(titre);
-
     entrees.forEach(function(entree) {
-
         const bouton = document.createElement("button");
-
-        bouton.type = "button";
-        bouton.className = "menu-element";
-        bouton.textContent = entree.texte;
-
-        bouton.addEventListener("click", function() {
-            fermerMenuContextuel();
-            entree.action();
-        });
-
+        bouton.type = "button"; bouton.className = "menu-element"; bouton.textContent = entree.texte;
+        bouton.addEventListener("click", function() { fermerMenuContextuel(); entree.action(); });
         menu.appendChild(bouton);
     });
-
-    // Le menu ne doit pas déclencher d'action sur la carte
     L.DomEvent.disableClickPropagation(menu);
     L.DomEvent.disableScrollPropagation(menu);
-
     map.getContainer().appendChild(menu);
-
-    // Position au point cliqué, sans dépasser de la carte
     const taille = map.getSize();
-
-    let x = e.containerPoint.x;
-    let y = e.containerPoint.y;
-
+    let x = e.containerPoint.x, y = e.containerPoint.y;
     if (x + menu.offsetWidth > taille.x) x = Math.max(0, taille.x - menu.offsetWidth - 4);
     if (y + menu.offsetHeight > taille.y) y = Math.max(0, taille.y - menu.offsetHeight - 4);
-
-    menu.style.left = x + "px";
-    menu.style.top = y + "px";
-
+    menu.style.left = x + "px"; menu.style.top = y + "px";
     menuContextuel = menu;
 }
 
-
-// Clic droit sur la carte
 map.on("contextmenu", function(e) {
-
-    ouvrirMenuContextuel(
-        e,
-        e.latlng.lat.toFixed(6) + ", " + e.latlng.lng.toFixed(6),
-        [
-            {
-                texte: "Ajouter un repère ici",
-                action: function() {
-                    ajouterRepereIci(e.latlng);
-                }
-            },
-            {
-                texte: "Copier les coordonnées",
-                action: function() {
-                    copierCoordonnees(e.latlng);
-                }
-            },
-            {
-                texte: "Centrer ici",
-                action: function() {
-                    map.panTo(e.latlng);
-                }
-            }
-        ]
-    );
+    ouvrirMenuContextuel(e, e.latlng.lat.toFixed(6) + ", " + e.latlng.lng.toFixed(6), [
+        {texte: "Ajouter un repère ici", action: function() { ajouterRepereIci(e.latlng); }},
+        {texte: "Copier les coordonnées", action: function() { copierCoordonnees(e.latlng); }},
+        {texte: "Centrer ici", action: function() { map.panTo(e.latlng); }}
+    ]);
 });
-
-// Fermeture du menu
 map.on("click movestart zoomstart", fermerMenuContextuel);
-
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") fermerMenuContextuel();
-});
-
-document.addEventListener("mousedown", function(e) {
-    if (menuContextuel && !menuContextuel.contains(e.target)) {
-        fermerMenuContextuel();
-    }
-});
-
-
-/* =====================================================
-   SAUVEGARDE LOCALE DE TOUS LES POINTS
-   (points CSV, y compris couches masquées, + points manuels)
-   Le fichier produit peut être réimporté avec le bouton
-   « Importer des fichiers CSV ».
-===================================================== */
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") fermerMenuContextuel(); });
+document.addEventListener("mousedown", function(e) { if (menuContextuel && !menuContextuel.contains(e.target)) fermerMenuContextuel(); });
 
 function sauvegarderPoints() {
-
     const lignes = [];
-
     function ajouter(marqueur) {
-
         const d = marqueur.donneesSauvegarde || {};
         const position = marqueur.positionReelle || marqueur.getLatLng();
-
         lignes.push({
-            nom: d.nom || "Point sans nom",
-            description: d.description || "",
-            latitude: position.lat.toFixed(6),
-            longitude: position.lng.toFixed(6),
-            couleur: d.couleur || "blue",
-            type: marqueur.estCSV ? "csv" : "manuel"
+            nom: d.nom || "Point sans nom", hits: d.hits || "", description: d.description || "",
+            latitude: position.lat.toFixed(6), longitude: position.lng.toFixed(6),
+            couleur: d.couleur || "blue", type: marqueur.estCSV ? "csv" : "manuel"
         });
     }
-
-    couchesCSV.forEach(function(couche) {
-        couche.marqueurs.forEach(ajouter);
-    });
-
+    couchesCSV.forEach(c => c.marqueurs.forEach(ajouter));
     pointsManuels.eachLayer(ajouter);
-
-    if (lignes.length === 0) {
-
-        afficherInformation("Aucun point à sauvegarder.");
-
-        return;
-    }
-
-    const csv = Papa.unparse(lignes, {
-        delimiter: ";",
-        newline: "\r\n"
-    });
-
-    // BOM UTF-8 pour une bonne lecture des accents dans Excel
-    const blob = new Blob(
-        ["\uFEFF" + csv],
-        {type: "text/csv;charset=utf-8;"}
-    );
-
-    const date = new Date().toISOString().slice(0, 10);
-
+    if (lignes.length === 0) { afficherInformation("Aucun point à sauvegarder."); return; }
+    const csv = Papa.unparse(lignes, {delimiter: ";", newline: "\r\n"});
+    const blob = new Blob(["\uFEFF" + csv], {type: "text/csv;charset=utf-8;"});
     const lien = document.createElement("a");
-
     lien.href = URL.createObjectURL(blob);
-    lien.download = "mindscape-points-" + date + ".csv";
-
-    document.body.appendChild(lien);
-    lien.click();
-    document.body.removeChild(lien);
-
-    setTimeout(function() {
-        URL.revokeObjectURL(lien.href);
-    }, 1000);
-
-    afficherInformation(
-        lignes.length + " points sauvegardés dans " + lien.download
-    );
+    lien.download = "mindscape-points-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
 }
-
-
-/* =====================================================
-   DÉPÔT D'UN OU PLUSIEURS FICHIERS CSV SUR LA CARTE
-===================================================== */
 
 const zoneDepot = document.getElementById("map-container");
-
 const indicateurDepot = document.getElementById("indicateur-depot");
-
 let compteurGlisse = 0;
-
-function estDepotFichier(e) {
-
-    return Boolean(e.dataTransfer) &&
-        Array.from(e.dataTransfer.types || []).includes("Files");
-}
-
-zoneDepot.addEventListener("dragenter", function(e) {
-
-    if (!estDepotFichier(e)) return;
-
-    e.preventDefault();
-
-    compteurGlisse++;
-
-    indicateurDepot.classList.add("actif");
-});
-
-zoneDepot.addEventListener("dragover", function(e) {
-
-    if (!estDepotFichier(e)) return;
-
-    e.preventDefault();
-
-    e.dataTransfer.dropEffect = "copy";
-});
-
-zoneDepot.addEventListener("dragleave", function(e) {
-
-    if (!estDepotFichier(e)) return;
-
-    compteurGlisse = Math.max(0, compteurGlisse - 1);
-
-    if (compteurGlisse === 0) {
-        indicateurDepot.classList.remove("actif");
-    }
-});
-
+function estDepotFichier(e) { return Boolean(e.dataTransfer) && Array.from(e.dataTransfer.types || []).includes("Files"); }
+zoneDepot.addEventListener("dragenter", function(e) { if (!estDepotFichier(e)) return; e.preventDefault(); compteurGlisse++; indicateurDepot.classList.add("actif"); });
+zoneDepot.addEventListener("dragover", function(e) { if (!estDepotFichier(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+zoneDepot.addEventListener("dragleave", function(e) { if (!estDepotFichier(e)) return; compteurGlisse = Math.max(0, compteurGlisse - 1); if (compteurGlisse === 0) indicateurDepot.classList.remove("actif"); });
 zoneDepot.addEventListener("drop", function(e) {
-
-    if (!estDepotFichier(e)) return;
-
-    e.preventDefault();
-
-    compteurGlisse = 0;
-
-    indicateurDepot.classList.remove("actif");
-
-    const fichiers = Array.from(e.dataTransfer.files);
-
-    const csv = fichiers.filter(function(fichier) {
-        return /\.csv$/i.test(fichier.name) ||
-            fichier.type === "text/csv";
-    });
-
-    if (csv.length === 0) {
-
-        afficherInformation(
-            "Aucun fichier CSV dans ce dépôt."
-        );
-
-        return;
-    }
-
+    if (!estDepotFichier(e)) return; e.preventDefault(); compteurGlisse = 0; indicateurDepot.classList.remove("actif");
+    const csv = Array.from(e.dataTransfer.files).filter(f => /\.csv$/i.test(f.name) || f.type === "text/csv");
     csv.forEach(importerUnFichier);
-
-    if (csv.length < fichiers.length) {
-
-        afficherInformation(
-            (fichiers.length - csv.length) +
-            " fichier(s) ignoré(s) : seuls les fichiers .csv " +
-            "sont importés."
-        );
-    }
 });
+window.addEventListener("dragover", function(e) { if (estDepotFichier(e)) e.preventDefault(); });
+window.addEventListener("drop", function(e) { if (estDepotFichier(e)) e.preventDefault(); });
 
-// Un fichier lâché ailleurs sur la page ne doit pas être ouvert
-// à la place de la page par le navigateur
-window.addEventListener("dragover", function(e) {
-
-    if (estDepotFichier(e)) e.preventDefault();
-});
-
-window.addEventListener("drop", function(e) {
-
-    if (estDepotFichier(e)) e.preventDefault();
-});
-
-
-/* =====================================================
-   DIALOGUE : FORMAT DU CSV
-   (fermeture par clic en dehors de la fenêtre)
-===================================================== */
-
-// Ouvre le dialogue en affichant le début de l'aide : à l'ouverture, le
-// navigateur donne le focus au bouton « Fermer » situé en bas, ce qui
-// faisait défiler la fenêtre jusqu'en bas.
 function ouvrirDialogueFormatCSV() {
-
     const dialogue = document.getElementById("dialogueFormatCSV");
-
-    dialogue.showModal();
-
-    dialogue.scrollTop = 0;
-
-    requestAnimationFrame(function() {
-        dialogue.scrollTop = 0;
-    });
+    dialogue.showModal(); dialogue.scrollTop = 0;
 }
-
-
-document.getElementById("dialogueFormatCSV").addEventListener(
-    "click",
-    function(e) {
-
-        if (e.target === this) {
-            this.close();
-        }
-    }
-);
-
-
-/* =====================================================
-   INFORMATIONS
-===================================================== */
+document.getElementById("dialogueFormatCSV").addEventListener("click", function(e) { if (e.target === this) this.close(); });
 
 function afficherInformation(message) {
-
     const information = document.getElementById("information");
-
-    information.innerHTML = "";
-
-    const titre = document.createElement("strong");
-
-    titre.textContent = "Informations";
-
-    const texte = document.createElement("p");
-
-    texte.textContent = message;
-
-    information.appendChild(titre);
-    information.appendChild(texte);
-
+    information.innerHTML = '<strong>Informations</strong><p>' + message.replace(/</g, "&lt;") + '</p>';
 }
-
 </script>
 
-
-
 <script>
-
-/* =====================================================
-   AJOUT : RECHERCHE D'UNE ADRESSE OU DE COORDONNÉES
-   Géocodage par la Géoplateforme de l'IGN (adresses
-   françaises, sans clé) ; à défaut, Nominatim (OpenStreetMap)
-   pour le reste du monde.
-   Le repère temporaire n'est pas sauvegardé : il faut cliquer
-   sur « Ajouter comme repère » pour le conserver.
-===================================================== */
-
 (function() {
-
     const champ = document.getElementById("champAdresse");
     const bouton = document.getElementById("boutonAdresse");
     const liste = document.getElementById("resultatsAdresse");
-
     const repereAdresse = L.layerGroup().addTo(map);
-
-    function message(texte) {
-
-        liste.innerHTML = "";
-
-        const p = document.createElement("p");
-
-        p.style.cssText = "margin:6px 0 0;font-size:12px;color:#777;";
-        p.textContent = texte;
-
-        liste.appendChild(p);
-    }
-
+    function message(texte) { liste.innerHTML = '<p style="margin:6px 0 0;font-size:12px;color:#777;">' + texte + '</p>'; }
     async function chercherGeoplateforme(q) {
-
-        const reponse = await fetch(
-            "https://data.geopf.fr/geocodage/search?limit=5&q=" +
-            encodeURIComponent(q)
-        );
-
-        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
-
-        const donnees = await reponse.json();
-
-        return (donnees.features || []).map(function(f) {
-            return {
-                libelle: f.properties.label,
-                lat: f.geometry.coordinates[1],
-                lon: f.geometry.coordinates[0],
-                zoom: f.properties.type === "municipality" ? 13 : 17
-            };
-        });
+        const r = await fetch("https://data.geopf.fr/geocodage/search?limit=5&q=" + encodeURIComponent(q));
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        return (d.features || []).map(f => ({libelle: f.properties.label, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], zoom: f.properties.type === "municipality" ? 13 : 17}));
     }
-
     async function chercherNominatim(q) {
-
-        const reponse = await fetch(
-            "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=" +
-            encodeURIComponent(q)
-        );
-
-        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
-
-        const donnees = await reponse.json();
-
-        return donnees.map(function(r) {
-            return {
-                libelle: r.display_name,
-                lat: parseFloat(r.lat),
-                lon: parseFloat(r.lon),
-                zoom: 16
-            };
-        });
+        const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=" + encodeURIComponent(q));
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        return d.map(x => ({libelle: x.display_name, lat: parseFloat(x.lat), lon: parseFloat(x.lon), zoom: 16}));
     }
-
-    // Reconnaît des coordonnées saisies dans le champ.
-    // Retourne null si le texte n'a pas l'allure de coordonnées (c'est
-    // alors une adresse), {erreur: true} s'il en a l'allure mais ne peut
-    // pas être lu, sinon {libelle, lat, lon, zoom} (en WGS84).
-    // Réutilise la conversion de l'import CSV : degrés décimaux,
-    // degrés-minutes-secondes (N/S/E/W), Lambert 93, Lambert II étendu.
     function analyserCoordonnees(saisie) {
-
-        let t = saisie
-            .replace(/^\s*coord(?:onn[e\u00e9]es)?\s*:?\s*/i, "")
-            .replace(/[\u00a0\u202f]/g, " ")
-            .replace(/[\u2032\u2019\u2018]/g, "'")
-            .replace(/[\u2033\u201c\u201d]/g, '"')
-            .replace(/\u00ba/g, "\u00b0")
-            .trim()
-            .toUpperCase();
-
-        // Seulement des chiffres, séparateurs, °'" et lettres de direction
-        if (!/^[\s\d.,;:+\-\u00b0'"NSEWO]+$/.test(t)) return null;
-
-        // Il faut au moins deux nombres
-        if ((t.match(/\d+(?:[.,]\d+)?/g) || []).length < 2) return null;
-
-        t = t.replace(/O/g, "W"); // O = Ouest
-
-        const lettres = [];
-        const motif = /[NSEW]/g;
-        let m;
-
-        while ((m = motif.exec(t)) !== null) lettres.push(m.index);
-
-        let a, b;
-
-        if (lettres.length === 2) {
-
-            if (/\d/.test(t.slice(0, lettres[0]))) {
-                // « 43°17'48"N 5°22'35"E » : lettre après les chiffres
-                a = t.slice(0, lettres[0] + 1);
-                b = t.slice(lettres[0] + 1);
-            } else {
-                // « N 43°17'48" E 5°22'35" » : lettre avant les chiffres
-                a = t.slice(0, lettres[1]);
-                b = t.slice(lettres[1]);
-            }
-
-            // Lettre de direction placée en tête : on la remet à la fin
-            const parties = [a, b].map(function(p) {
-                p = p.replace(/^[\s;,]+|[\s;,]+$/g, "");
-                const d = p.match(/^([NSEW])\s*(.*)$/);
-                return d ? d[2] + d[1] : p;
-            });
-
-            a = parties[0];
-            b = parties[1];
-
-        } else if (lettres.length === 0) {
-
-            let separation = null;
-
-            if (t.indexOf(";") >= 0) {
-
-                const morceaux = t.split(";");
-
-                if (morceaux.length === 2) separation = morceaux;
-
-            } else if (/,\s/.test(t)) {
-
-                const i = t.search(/,\s/);
-
-                separation = [t.slice(0, i), t.slice(i + 1)];
-
-            } else if (/^[^,\s]+,[^,\s]+$/.test(t) && t.indexOf(".") >= 0) {
-
-                separation = t.split(",");
-
-            } else {
-
-                // « 847432.0-1815807.0 » ou « 847432.0 - 1815807.0 »
-                const tiret = t.match(
-                    /^(\d+(?:[.,]\d+)?)(?:-|\s+-\s+)(\d+(?:[.,]\d+)?)$/
-                );
-
-                if (tiret) {
-                    separation = [tiret[1], tiret[2]];
-                } else {
-                    const mots = t.split(/\s+/);
-                    if (mots.length === 2) separation = mots;
-                }
-            }
-
-            if (!separation) return {erreur: true};
-
-            a = separation[0].trim();
-            b = separation[1].trim();
-
-        } else {
-            return {erreur: true};
+        const mots = saisie.trim().split(/[\s,;]+/);
+        if (mots.length === 2) {
+            const r = convertirCoordonnees({latitude: mots[0], longitude: mots[1]});
+            if (r) return {libelle: saisie.trim(), lat: r.latitude, lon: r.longitude, zoom: 17};
         }
-
-        let latTexte, lonTexte;
-
-        if (lettres.length === 2) {
-
-            const aLat = /[NS]/.test(a);
-            const bLat = /[NS]/.test(b);
-
-            if (aLat === bLat) return {erreur: true};
-
-            latTexte = aLat ? a : b;
-            lonTexte = aLat ? b : a;
-
-        } else {
-
-            const x = parseFloat(a.replace(",", "."));
-            const y = parseFloat(b.replace(",", "."));
-
-            if (!Number.isFinite(x) || !Number.isFinite(y)) {
-                return {erreur: true};
-            }
-
-            if (Math.abs(x) <= 180 && Math.abs(y) <= 180) {
-
-                // Degrés décimaux : latitude puis longitude
-                // (inversé seulement si le premier dépasse 90)
-                if (Math.abs(x) > 90 && Math.abs(y) <= 90) {
-                    lonTexte = a;
-                    latTexte = b;
-                } else {
-                    latTexte = a;
-                    lonTexte = b;
-                }
-
-            } else if (x <= y) {
-
-                // Coordonnées projetées : X (est) est la plus petite
-                // valeur, Y (nord) la plus grande, quel que soit l'ordre
-                lonTexte = a;
-                latTexte = b;
-
-            } else {
-
-                lonTexte = b;
-                latTexte = a;
-            }
-        }
-
-        const r = convertirCoordonnees({
-            latitude: latTexte,
-            longitude: lonTexte
-        });
-
-        if (!r) return {erreur: true};
-
-        const noms = {
-            "EPSG:2154": "Lambert 93",
-            "EPSG:27572": "Lambert II \u00e9tendu"
-        };
-
-        return {
-            libelle: saisie.trim() +
-                (noms[r.systeme] ? " (" + noms[r.systeme] + ")" : ""),
-            lat: r.latitude,
-            lon: r.longitude,
-            zoom: 17
-        };
+        return null;
     }
-
     function montrer(resultat) {
-
         repereAdresse.clearLayers();
-
         const marqueur = L.marker([resultat.lat, resultat.lon]);
-
-        const contenu = document.createElement("div");
-
-        const titre = document.createElement("strong");
-        titre.textContent = resultat.libelle;
-
-        const coordonnees = document.createElement("div");
-        coordonnees.textContent =
-            resultat.lat.toFixed(6) + ", " + resultat.lon.toFixed(6);
-
-        const ajout = document.createElement("button");
-        ajout.type = "button";
-        ajout.className = "action";
-        ajout.textContent = "Ajouter comme repère";
-
-        ajout.addEventListener("click", function() {
-
-            creerPointManuel(
-                resultat.lat, resultat.lon, resultat.libelle, "", "blue"
-            );
-
-            repereAdresse.clearLayers();
-
-            afficherInformation("Repère ajouté : " + resultat.libelle);
-        });
-
-        contenu.appendChild(titre);
-        contenu.appendChild(coordonnees);
-        contenu.appendChild(ajout);
-
-        marqueur.bindPopup(contenu);
-
+        marqueur.bindPopup("<strong>" + resultat.libelle + "</strong><br>" + resultat.lat.toFixed(6) + ", " + resultat.lon.toFixed(6));
         repereAdresse.addLayer(marqueur);
-
         map.setView([resultat.lat, resultat.lon], resultat.zoom);
-
         marqueur.openPopup();
     }
-
     async function lancerRecherche() {
-
         const q = champ.value.trim();
-
         if (!q) return;
-
-        repereAdresse.clearLayers();
-
-        // Coordonnées (GPS, degrés-minutes-secondes, Lambert) plutôt
-        // qu'une adresse
-        const coordonnees = analyserCoordonnees(q);
-
-        if (coordonnees) {
-
-            if (coordonnees.erreur) {
-                message(
-                    "Coordonnées non reconnues. Exemples : " +
-                    "44.407497, 4.93444 — 43°17'48\"N 5°22'35\"E — " +
-                    "832100 1876975 (Lambert)."
-                );
-                return;
-            }
-
-            liste.innerHTML = "";
-
-            montrer(coordonnees);
-
-            return;
-        }
-
+        const coord = analyserCoordonnees(q);
+        if (coord) { montrer(coord); return; }
         message("Recherche en cours…");
-
-        let resultats = [];
-
-        try {
-            resultats = await chercherGeoplateforme(q);
-        } catch (erreur) {
-            console.error("Géoplateforme :", erreur);
+        let res = [];
+        try { res = await chercherGeoplateforme(q); } catch (_) {}
+        if (res.length === 0) {
+            try { res = await chercherNominatim(q); } catch (_) { message("Recherche impossible."); return; }
         }
-
-        if (resultats.length === 0) {
-            try {
-                resultats = await chercherNominatim(q);
-            } catch (erreur) {
-                console.error("Nominatim :", erreur);
-                message("Recherche impossible (service injoignable).");
-                return;
-            }
-        }
-
-        if (resultats.length === 0) {
-            message("Aucune adresse trouvée.");
-            return;
-        }
-
+        if (res.length === 0) { message("Aucune adresse trouvée."); return; }
         liste.innerHTML = "";
+        montrer(res[0]);
+    }
+    bouton.addEventListener("click", lancerRecherche);
+    champ.addEventListener("keydown", function(e) { if (e.key === "Enter") lancerRecherche(); });
+})();
+</script>
 
-        // Le premier résultat est affiché directement sur la carte
-        montrer(resultats[0]);
+<script>
+/* =====================================================
+   TRIANGULATION (3 POINTS + PASTILLES) & MESURE DISTANCE
+===================================================== */
+(function() {
+    const boutonTri = document.getElementById("boutonTriangulation");
+    const bandeauTri = document.getElementById("bandeau-triangulation");
+    const triEtape = document.getElementById("triEtape");
+    const triDetail = document.getElementById("triDetail");
+    const boutonAnnulerTri = document.getElementById("boutonAnnulerTriangulation");
+
+    const boutonMes = document.getElementById("boutonMesurerDistance");
+    const bandeauMes = document.getElementById("bandeau-mesure");
+    const mesEtape = document.getElementById("mesEtape");
+    const mesDetail = document.getElementById("mesDetail");
+    const boutonEffacerMes = document.getElementById("boutonEffacerMesure");
+
+    const coucheTriTemp = L.layerGroup().addTo(map);
+    const coucheBarycentres = L.layerGroup().addTo(map);
+    const coucheMesure = L.layerGroup().addTo(map);
+
+    let modeTriActif = false;
+    let pointsTri = [];
+
+    let modeMesActif = false;
+    let pointsMes = [];
+    let distanceTotaleKm = 0;
+
+    function haversineKm(a, b) {
+        const R = 6371;
+        const rad = Math.PI / 180;
+        const dLat = (b.lat - a.lat) * rad;
+        const dLng = (b.lng - a.lng) * rad;
+        const h = Math.sin(dLat / 2) ** 2 +
+            Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
     }
 
-    bouton.addEventListener("click", lancerRecherche);
+    function formaterDist(km) {
+        if (km < 1) {
+            return Math.round(km * 1000) + " m";
+        }
+        return km.toFixed(km < 10 ? 2 : 1) + " km";
+    }
 
-    champ.addEventListener("keydown", function(e) {
-        if (e.key === "Enter") lancerRecherche();
-    });
+    function creerIconeOrangeFluo() {
+        return L.divIcon({
+            className: "",
+            html: '<div class="repere-barycentre-fluo" title="Barycentre (orange fluo)"></div>',
+            iconSize: [18, 18],
+            iconAnchor: [9, 9],
+            popupAnchor: [0, -10],
+            tooltipAnchor: [12, 0]
+        });
+    }
 
+    function creerIconePointTri(numero) {
+        return L.divIcon({
+            className: "",
+            html: '<div style="width:22px;height:22px;border-radius:50%;' +
+                  'background:#ff7b00;color:#fff;font:bold 12px/22px Arial,sans-serif;' +
+                  'text-align:center;border:2px solid #fff;box-shadow:0 0 5px rgba(0,0,0,0.5);">' +
+                  numero + '</div>',
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+        });
+    }
 
-    /* -------------------------------------------------
-       POINT REÇU DANS L'ADRESSE DE LA PAGE
+    function majAffichageTri() {
+        const n = pointsTri.length;
+        triEtape.textContent = "Cliquez 3 points sur la carte ou une pastille (clic sur un cluster = le développer) (" + n + " / 3).";
+        if (n < 3) {
+            const ordinaux = ["1er", "2e", "3e"];
+            triDetail.textContent = "Sélectionnez le " + ordinaux[n] + " point ou une pastille.";
+        }
+    }
 
-       carto.html?lat=44.407497&lon=4.93444
-       carto.html?point=44.407497,4.93444
-       (mêmes formats que le champ : degrés, DMS, Lambert…)
+    function arreterTriangulation(effacerTemp = true) {
+        modeTriActif = false;
+        pointsTri = [];
+        bandeauTri.classList.remove("actif");
+        if (!modeMesActif) {
+            map.getContainer().style.cursor = "";
+        }
+        if (effacerTemp) {
+            coucheTriTemp.clearLayers();
+        }
+    }
 
-       Options : &zoom=15   &nom=Mon%20point
-    ------------------------------------------------- */
+    function demarrerTriangulation() {
+        if (modeMesActif) {
+            arreterEtEffacerMesure(false);
+        }
+        pointsTri = [];
+        coucheTriTemp.clearLayers();
+        modeTriActif = true;
+        majAffichageTri();
+        bandeauTri.classList.add("actif");
+        map.getContainer().style.cursor = "crosshair";
+        afficherInformation("Triangulation : cliquez 3 points sur la carte ou des pastilles pour calculer le barycentre.");
+    }
 
-    (function() {
+    function placerBarycentre(pts) {
+        const latBary = (pts[0].lat + pts[1].lat + pts[2].lat) / 3;
+        const lngBary = (pts[0].lng + pts[1].lng + pts[2].lng) / 3;
 
-        const params = new URLSearchParams(window.location.search);
+        const groupeCetteTri = L.layerGroup();
 
-        let saisie = params.get("point") || params.get("coord");
+        L.polygon(pts, {
+            color: "#ff6a00",
+            weight: 2,
+            dashArray: "5 5",
+            fillColor: "#ff8800",
+            fillOpacity: 0.12,
+            interactive: false
+        }).addTo(groupeCetteTri);
 
-        if (!saisie) {
+        pts.forEach(function(p, idx) {
+            L.marker(p, {
+                icon: creerIconePointTri(idx + 1),
+                interactive: false,
+                keyboard: false,
+                zIndexOffset: 800
+            }).addTo(groupeCetteTri);
+        });
 
-            const lat = params.get("lat") || params.get("latitude");
+        coucheTriTemp.clearLayers();
+        groupeCetteTri.addTo(coucheBarycentres);
 
-            const lon = params.get("lon") || params.get("lng") ||
-                        params.get("long") || params.get("longitude");
+        const marqueur = L.marker([latBary, lngBary], {
+            icon: creerIconeOrangeFluo(),
+            title: "Barycentre (3 points)",
+            zIndexOffset: 950
+        });
 
-            if (lat && lon) saisie = lat.trim() + ", " + lon.trim();
+        function supprimerTriangulationComplete() {
+            coucheBarycentres.removeLayer(groupeCetteTri);
+            coucheBarycentres.removeLayer(marqueur);
+            afficherInformation("Barycentre, 3 points et triangulation supprimés.");
         }
 
-        if (!saisie) return;
+        const div = document.createElement("div");
+        const titre = document.createElement("strong");
+        titre.textContent = "Barycentre (orange fluo)";
+        div.appendChild(titre);
+        div.appendChild(document.createElement("br"));
 
-        const coordonnees = analyserCoordonnees(saisie);
+        const coords = document.createElement("span");
+        coords.textContent = "Coordonnées : " + latBary.toFixed(6) + ", " + lngBary.toFixed(6);
+        div.appendChild(coords);
 
-        if (!coordonnees || coordonnees.erreur) {
-            message("Point reçu non reconnu : " + saisie);
+        div.appendChild(document.createElement("br"));
+        const details = document.createElement("small");
+        details.textContent = "Points : " + pts.map((p, idx) =>
+            "P" + (idx + 1) + " (" + p.lat.toFixed(5) + ", " + p.lng.toFixed(5) + ")"
+        ).join(" · ");
+        div.appendChild(details);
+
+        div.appendChild(document.createElement("br"));
+        const btnSuppr = document.createElement("button");
+        btnSuppr.type = "button";
+        btnSuppr.className = "action";
+        btnSuppr.textContent = "Supprimer barycentre et 3 points";
+        btnSuppr.addEventListener("click", supprimerTriangulationComplete);
+        div.appendChild(btnSuppr);
+
+        marqueur.bindPopup(div);
+        marqueur.bindTooltip("Barycentre : " + latBary.toFixed(6) + ", " + lngBary.toFixed(6), {
+            direction: "top",
+            offset: [0, -8]
+        });
+
+        marqueur.on("contextmenu", function(e) {
+            ouvrirMenuContextuel(
+                e,
+                "Barycentre (" + latBary.toFixed(6) + ", " + lngBary.toFixed(6) + ")",
+                [{
+                    texte: "Supprimer ce barycentre et les 3 points",
+                    action: supprimerTriangulationComplete
+                }]
+            );
+        });
+
+        coucheBarycentres.addLayer(marqueur);
+        marqueur.openPopup();
+
+        afficherInformation(
+            "Barycentre calculé : " + latBary.toFixed(6) + ", " + lngBary.toFixed(6) +
+            " (repère orange fluo placé sur la carte)."
+        );
+    }
+
+    function enregistrerPointTriangulation(latlng) {
+        if (!modeTriActif || !latlng) return;
+
+        const ll = L.latLng(latlng.lat, latlng.lng);
+        pointsTri.push(ll);
+
+        const idx = pointsTri.length;
+        L.marker(ll, {
+            icon: creerIconePointTri(idx),
+            interactive: false,
+            keyboard: false,
+            zIndexOffset: 800
+        }).addTo(coucheTriTemp);
+
+        if (pointsTri.length >= 2) {
+            L.polyline(
+                [pointsTri[pointsTri.length - 2], ll],
+                { color: "#ff7b00", weight: 2, dashArray: "4 4", interactive: false }
+            ).addTo(coucheTriTemp);
+        }
+
+        if (pointsTri.length < 3) {
+            majAffichageTri();
             return;
         }
 
-        const nom = params.get("nom");
+        const troisPoints = pointsTri.slice(0, 3);
+        arreterTriangulation(false);
+        placerBarycentre(troisPoints);
+    }
 
-        if (nom) coordonnees.libelle = nom;
+    function creerIconePointMes(numero) {
+        return L.divIcon({
+            className: "",
+            html: '<div style="width:20px;height:20px;border-radius:50%;' +
+                  'background:#1d64c8;color:#fff;font:bold 11px/20px Arial,sans-serif;' +
+                  'text-align:center;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,0.45);">' +
+                  numero + '</div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+        });
+    }
 
-        const zoom = parseInt(params.get("zoom"), 10);
+    function majAffichageMesure() {
+        const n = pointsMes.length;
+        if (n === 0) {
+            mesEtape.textContent = "Mesure de distance : cliquez des points consécutifs (clic sur un cluster = le développer).";
+            mesDetail.textContent = "Total : 0 m (Échap pour réinitialiser et effacer).";
+        } else {
+            mesEtape.textContent = "Mesure de distance : " + n + " point(s) (" + Math.max(0, n - 1) + " segment(s)).";
+            mesDetail.textContent = "Distance cumulée : " + formaterDist(distanceTotaleKm) + " — Échap pour réinitialiser et effacer.";
+        }
+    }
 
-        if (Number.isFinite(zoom) && zoom >= 1 && zoom <= 20) {
-            coordonnees.zoom = zoom;
+    function arreterEtEffacerMesure(notifier = true) {
+        modeMesActif = false;
+        pointsMes = [];
+        distanceTotaleKm = 0;
+        coucheMesure.clearLayers();
+        bandeauMes.classList.remove("actif");
+        if (!modeTriActif) {
+            map.getContainer().style.cursor = "";
+        }
+        if (notifier) {
+            afficherInformation("Mesure de distance réinitialisée et traces effacées.");
+        }
+    }
+
+    function demarrerMesureDistance() {
+        if (modeTriActif) {
+            arreterTriangulation(true);
+        }
+        pointsMes = [];
+        distanceTotaleKm = 0;
+        coucheMesure.clearLayers();
+        modeMesActif = true;
+        majAffichageMesure();
+        bandeauMes.classList.add("actif");
+        map.getContainer().style.cursor = "crosshair";
+        afficherInformation("Mesure de distance : cliquez des points consécutifs sur la carte. Touche Échap pour effacer.");
+    }
+
+    function ajouterPointMesure(latlng) {
+        if (!modeMesActif || !latlng) return;
+
+        const ll = L.latLng(latlng.lat, latlng.lng);
+        pointsMes.push(ll);
+
+        L.marker(ll, {
+            icon: creerIconePointMes(pointsMes.length),
+            interactive: false,
+            keyboard: false
+        }).addTo(coucheMesure);
+
+        if (pointsMes.length >= 2) {
+            const prev = pointsMes[pointsMes.length - 2];
+            const segKm = haversineKm(prev, ll);
+            distanceTotaleKm += segKm;
+
+            L.polyline([prev, ll], {
+                color: "#1d64c8",
+                weight: 3,
+                opacity: 0.85,
+                interactive: false
+            }).addTo(coucheMesure);
+
+            const midLat = (prev.lat + ll.lat) / 2;
+            const midLng = (prev.lng + ll.lng) / 2;
+
+            L.marker([midLat, midLng], {
+                icon: L.divIcon({
+                    className: "",
+                    html: '<div class="etiquette-distance">' + formaterDist(segKm) + '</div>',
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 8]
+                }),
+                interactive: false,
+                keyboard: false
+            }).addTo(coucheMesure);
         }
 
-        champ.value = saisie;
+        majAffichageMesure();
+        afficherInformation(
+            "Point " + pointsMes.length + " ajouté — Distance totale : " + formaterDist(distanceTotaleKm) + "."
+        );
+    }
 
-        montrer(coordonnees);
+    function extraireLatLngReel(layer, fallbackLatLng) {
+        if (layer) {
+            if (layer.positionReelle) {
+                return L.latLng(layer.positionReelle.lat, layer.positionReelle.lng);
+            }
+            if (typeof layer.getAllChildMarkers === "function") {
+                const enfants = layer.getAllChildMarkers();
+                if (enfants && enfants.length === 1) {
+                    return extraireLatLngReel(enfants[0], fallbackLatLng);
+                }
+            }
+            if (typeof layer.getLatLng === "function") {
+                const ll = layer.getLatLng();
+                if (ll) return L.latLng(ll.lat, ll.lng);
+            }
+        }
+        return fallbackLatLng ? L.latLng(fallbackLatLng.lat, fallbackLatLng.lng) : null;
+    }
 
-    })();
+    map.on("click", function(e) {
+        if (modeTriActif) {
+            enregistrerPointTriangulation(e.latlng);
+        } else if (modeMesActif) {
+            ajouterPointMesure(e.latlng);
+        }
+    });
 
+    function brancherPastilles(layer) {
+        if (!layer || !layer.on || layer._mesTriBranche) return;
+        layer._mesTriBranche = true;
+
+        function gererClicPastille(e) {
+            if (!modeTriActif && !modeMesActif) return;
+
+            const cible = (e && e.layer) ? e.layer : layer;
+
+            if (cible && typeof cible.getAllChildMarkers === "function") {
+                const enfants = cible.getAllChildMarkers();
+                if (enfants && enfants.length > 1) {
+                    if (e && L.DomEvent && L.DomEvent.stopPropagation) {
+                        L.DomEvent.stopPropagation(e);
+                    }
+                    if (minuteurClicCluster) {
+                        clearTimeout(minuteurClicCluster);
+                        minuteurClicCluster = null;
+                    }
+                    if (typeof cible.spiderfy === "function") {
+                        cible.spiderfy();
+                    }
+                    return;
+                }
+            }
+
+            if (e && L.DomEvent && L.DomEvent.stopPropagation) {
+                L.DomEvent.stopPropagation(e);
+            }
+
+            const llReel = extraireLatLngReel(cible, e ? e.latlng : null);
+            if (modeTriActif) {
+                enregistrerPointTriangulation(llReel);
+            } else if (modeMesActif) {
+                ajouterPointMesure(llReel);
+            }
+        }
+
+        layer.on("click", gererClicPastille);
+
+        if (typeof layer.on === "function") {
+            layer.on("clusterclick", function(e) {
+                if (!modeTriActif && !modeMesActif) return;
+                if (minuteurClicCluster) {
+                    clearTimeout(minuteurClicCluster);
+                    minuteurClicCluster = null;
+                }
+                if (e && L.DomEvent && L.DomEvent.stopPropagation) {
+                    L.DomEvent.stopPropagation(e);
+                }
+                if (e && e.layer && typeof e.layer.spiderfy === "function") {
+                    e.layer.spiderfy();
+                }
+            });
+        }
+    }
+
+    groupeGlobal.on("layeradd", function(ev) { brancherPastilles(ev.layer); });
+    groupeGlobal.eachLayer(brancherPastilles);
+
+    pointsManuels.on("layeradd", function(ev) { brancherPastilles(ev.layer); });
+    pointsManuels.eachLayer(brancherPastilles);
+
+    const origChangerRegroupement = window.changerRegroupement;
+    if (typeof origChangerRegroupement === "function") {
+        window.changerRegroupement = function(actif) {
+            const res = origChangerRegroupement.apply(this, arguments);
+            if (groupeGlobal && groupeGlobal.on) {
+                groupeGlobal.on("layeradd", function(ev) { brancherPastilles(ev.layer); });
+                groupeGlobal.eachLayer(brancherPastilles);
+            }
+            return res;
+        };
+    }
+
+    boutonTri.addEventListener("click", demarrerTriangulation);
+    boutonAnnulerTri.addEventListener("click", function() {
+        arreterTriangulation(true);
+        afficherInformation("Triangulation annulée.");
+    });
+
+    boutonMes.addEventListener("click", demarrerMesureDistance);
+    boutonEffacerMes.addEventListener("click", function() {
+        arreterEtEffacerMesure(true);
+    });
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            if (modeMesActif || coucheMesure.getLayers().length > 0) {
+                arreterEtEffacerMesure(true);
+            }
+            if (modeTriActif) {
+                arreterTriangulation(true);
+                afficherInformation("Triangulation annulée.");
+            }
+        }
+    });
 })();
-
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    const message = window.__CARTOMOV_MESSAGE__ || params.get("message");
+    if (!message || !message.trim()) return;
+    const dialogue = document.getElementById("dialogueMessageURL");
+    const zoneTexte = document.getElementById("texteMessageURL");
+    if (dialogue && typeof dialogue.showModal === "function" && zoneTexte) {
+        zoneTexte.textContent = message.trim();
+        dialogue.showModal();
+    }
+}, { once: true });
+</script>
+
+<script>
+/* =====================================================
+   TRACER ZONE (CERCLE 10 KM, DÉPLAÇABLE & REDIMENSIONNABLE)
+===================================================== */
+(function() {
+    const boutonZone = document.getElementById("boutonTracerZone");
+    const bandeauZone = document.getElementById("bandeau-zone");
+    const rayonVal = document.getElementById("rayonZoneValeur");
+    const rayonUnite = document.getElementById("rayonZoneUnite");
+    const rayonCurseur = document.getElementById("rayonZoneCurseur");
+    const couleurZone = document.getElementById("couleurZone");
+    const boutonFermerZone = document.getElementById("boutonFermerZone");
+
+    if (!boutonZone || !bandeauZone) return;
+
+    const coucheZones = L.layerGroup().addTo(map);
+    const couchePoignees = L.layerGroup().addTo(map);
+    let modeZoneActif = false;
+    let zoneSelectionnee = null;
+    let dragEnCours = null;
+    window.__modeZoneActif = false;
+
+    function obtenirRayonMetres() {
+        const v = Math.max(10, Number(rayonVal.value) || 10);
+        return rayonUnite.value === "km" ? v * 1000 : v;
+    }
+
+    function formaterRayon(rM) {
+        if (rM >= 1000) {
+            const km = rM / 1000;
+            return (Number.isInteger(km) ? km : km.toFixed(2).replace(/\.?0+$/, "")) + " km";
+        }
+        return Math.round(rM) + " m";
+    }
+
+    function synchroniserCurseurDepuisChamp() {
+        const m = obtenirRayonMetres();
+        rayonCurseur.value = String(Math.min(50000, Math.max(100, Math.round(m))));
+        if (zoneSelectionnee) {
+            zoneSelectionnee.cercle.setRadius(m);
+            zoneSelectionnee.majPoignees();
+            zoneSelectionnee.majPopup();
+        }
+    }
+
+    function synchroniserChampDepuisCurseur() {
+        const m = Number(rayonCurseur.value) || 10000;
+        if (rayonUnite.value === "km") {
+            const km = m / 1000;
+            rayonVal.value = String(Number.isInteger(km) ? km : km.toFixed(2).replace(/\.?0+$/, ""));
+        } else {
+            rayonVal.value = String(Math.round(m));
+        }
+        if (zoneSelectionnee) {
+            zoneSelectionnee.cercle.setRadius(m);
+            zoneSelectionnee.majPoignees();
+            zoneSelectionnee.majPopup();
+        }
+    }
+
+    rayonVal.addEventListener("input", synchroniserCurseurDepuisChamp);
+    rayonUnite.addEventListener("change", synchroniserCurseurDepuisChamp);
+    rayonCurseur.addEventListener("input", synchroniserChampDepuisCurseur);
+
+    couleurZone.addEventListener("input", function() {
+        if (!zoneSelectionnee) return;
+        const c = couleurZone.value;
+        zoneSelectionnee.cercle.setStyle({ color: c, fillColor: c });
+    });
+
+    function pointSurBordEst(centre, rayonMetres) {
+        const latRad = centre.lat * Math.PI / 180;
+        const dLng = rayonMetres / (111320 * Math.max(0.1, Math.cos(latRad)));
+        return L.latLng(centre.lat, centre.lng + dLng);
+    }
+
+    function extraireCentreZone(layer, fallbackLatLng) {
+        if (layer) {
+            if (layer.positionReelle) {
+                return L.latLng(layer.positionReelle.lat, layer.positionReelle.lng);
+            }
+            if (typeof layer.getAllChildMarkers === "function") {
+                const enfants = layer.getAllChildMarkers();
+                if (enfants && enfants.length === 1) {
+                    return extraireCentreZone(enfants[0], fallbackLatLng);
+                }
+            }
+            if (typeof layer.getLatLng === "function") {
+                const ll = layer.getLatLng();
+                if (ll) return L.latLng(ll.lat, ll.lng);
+            }
+        }
+        return fallbackLatLng ? L.latLng(fallbackLatLng.lat, fallbackLatLng.lng) : null;
+    }
+
+    function selectionnerZone(zoneObj) {
+        zoneSelectionnee = zoneObj;
+        couchePoignees.clearLayers();
+        if (!zoneObj) return;
+
+        const centre = zoneObj.cercle.getLatLng();
+        const rayon = zoneObj.cercle.getRadius();
+        const bord = pointSurBordEst(centre, rayon);
+
+        const poignéeCentre = L.marker(centre, {
+            icon: L.divIcon({
+                className: "",
+                html: '<div class="poignee-zone-centre" title="Glisser pour déplacer la zone"></div>',
+                iconSize: [14, 14],
+                iconAnchor: [7, 7]
+            }),
+            zIndexOffset: 900
+        });
+
+        const poignéeRayon = L.marker(bord, {
+            icon: L.divIcon({
+                className: "",
+                html: '<div class="poignee-zone-rayon" title="Glisser pour modifier le rayon"></div>',
+                iconSize: [12, 12],
+                iconAnchor: [6, 6]
+            }),
+            zIndexOffset: 900
+        });
+
+        poignéeCentre.on("mousedown", function(e) {
+            L.DomEvent.stop(e);
+            dragEnCours = { type: "move", zone: zoneObj };
+            map.dragging.disable();
+        });
+
+        poignéeRayon.on("mousedown", function(e) {
+            L.DomEvent.stop(e);
+            dragEnCours = { type: "resize", zone: zoneObj };
+            map.dragging.disable();
+        });
+
+        zoneObj.poigneeCentre = poignéeCentre;
+        zoneObj.poigneeRayon = poignéeRayon;
+
+        couchePoignees.addLayer(poignéeCentre);
+        couchePoignees.addLayer(poignéeRayon);
+    }
+
+    function tracerCercleZone(centre, rayonMetres, couleur, labelSource) {
+        if (!centre) return;
+
+        const cercle = L.circle(centre, {
+            radius: rayonMetres,
+            color: couleur,
+            weight: 2.5,
+            fillColor: couleur,
+            fillOpacity: 0.16
+        });
+
+        const zoneObj = {
+            cercle: cercle,
+            poigneeCentre: null,
+            poigneeRayon: null,
+            majPoignees: function() {
+                if (zoneSelectionnee !== zoneObj) return;
+                selectionnerZone(zoneObj);
+            },
+            majPopup: function() {
+                const c = cercle.getLatLng();
+                const rM = cercle.getRadius();
+                const div = document.createElement("div");
+                div.innerHTML =
+                    "<strong>Zone" + (labelSource ? " (" + labelSource + ")" : "") + "</strong><br>" +
+                    "Centre : " + c.lat.toFixed(6) + ", " + c.lng.toFixed(6) + "<br>" +
+                    "Rayon : " + formaterRayon(rM) + "<br>" +
+                    "<small>Glissez le centre pour déplacer, le point est pour redimensionner.</small>";
+
+                /* Zone de saisie modifiable du rayon juste après Rayon */
+                const ligneRayon = document.createElement("div");
+                ligneRayon.style.cssText =
+                    "display:flex;align-items:center;gap:6px;margin-top:8px;";
+
+                const lblRayon = document.createElement("label");
+                lblRayon.textContent = "Rayon :";
+                lblRayon.style.fontSize = "12px";
+
+                const inputRayon = document.createElement("input");
+                inputRayon.type = "number";
+                inputRayon.min = "0.01";
+                inputRayon.step = "0.5";
+                const uniteCourante = zoneObj.uniteRayon || rayonUnite.value || "km";
+                if (uniteCourante === "km") {
+                    const km = rM / 1000;
+                    inputRayon.value = String(Number.isInteger(km) ? km : km.toFixed(2).replace(/\.?0+$/, ""));
+                } else {
+                    inputRayon.value = String(Math.round(rM));
+                }
+                inputRayon.title = "Modifier le rayon de la zone";
+                inputRayon.style.cssText =
+                    "width:78px;padding:3px 5px;border:1px solid #2e7d32;border-radius:4px;font-size:12px;";
+
+                const selectUnite = document.createElement("select");
+                selectUnite.style.cssText = "padding:3px;border:1px solid #aaa;border-radius:4px;font-size:12px;";
+                const optM = document.createElement("option");
+                optM.value = "m";
+                optM.textContent = "m";
+                const optKm = document.createElement("option");
+                optKm.value = "km";
+                optKm.textContent = "km";
+                selectUnite.appendChild(optM);
+                selectUnite.appendChild(optKm);
+                selectUnite.value = uniteCourante;
+
+                function appliquerRayonPopup() {
+                    const val = Number(String(inputRayon.value).replace(",", "."));
+                    if (!Number.isFinite(val) || val <= 0) return;
+                    const unite = selectUnite.value;
+                    zoneObj.uniteRayon = unite;
+                    const nouveauRayonM = unite === "km" ? val * 1000 : val;
+                    cercle.setRadius(nouveauRayonM);
+
+                    if (zoneSelectionnee === zoneObj) {
+                        rayonUnite.value = unite;
+                        rayonVal.value = String(val);
+                        rayonCurseur.value = String(Math.min(50000, Math.max(100, Math.round(nouveauRayonM))));
+                        selectionnerZone(zoneObj);
+                    }
+                    afficherInformation("Rayon de la zone modifié : " + formaterRayon(nouveauRayonM) + ".");
+                }
+
+                inputRayon.addEventListener("change", function() {
+                    appliquerRayonPopup();
+                    zoneObj.majPopup();
+                });
+                inputRayon.addEventListener("keydown", function(ev) {
+                    ev.stopPropagation();
+                    if (ev.key === "Enter") {
+                        appliquerRayonPopup();
+                        zoneObj.majPopup();
+                    }
+                });
+                selectUnite.addEventListener("change", function() {
+                    appliquerRayonPopup();
+                    zoneObj.majPopup();
+                });
+
+                ligneRayon.appendChild(lblRayon);
+                ligneRayon.appendChild(inputRayon);
+                ligneRayon.appendChild(selectUnite);
+                div.appendChild(ligneRayon);
+
+                const ligneCouleur = document.createElement("div");
+                ligneCouleur.style.cssText =
+                    "display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;";
+
+                const lblCouleur = document.createElement("label");
+                lblCouleur.textContent = "Couleur :";
+                lblCouleur.style.fontSize = "12px";
+
+                const selectCouleur = document.createElement("input");
+                selectCouleur.type = "color";
+                const couleurActuelle = cercle.options.color || couleurZone.value || "#2e7d32";
+                selectCouleur.value = /^#[0-9a-f]{6}$/i.test(couleurActuelle) ? couleurActuelle : "#2e7d32";
+                selectCouleur.title = "Choisir la couleur de la zone";
+                selectCouleur.style.cssText = "width:42px;height:24px;padding:0;border:1px solid #666;cursor:pointer;";
+
+                function appliquerCouleur(hex) {
+                    cercle.setStyle({ color: hex, fillColor: hex });
+                    if (zoneSelectionnee === zoneObj) {
+                        couleurZone.value = hex;
+                        selectionnerZone(zoneObj);
+                    }
+                    afficherInformation("Couleur de la zone modifiée : " + hex);
+                }
+
+                selectCouleur.addEventListener("input", function() { appliquerCouleur(selectCouleur.value); });
+                selectCouleur.addEventListener("change", function() { appliquerCouleur(selectCouleur.value); zoneObj.majPopup(); });
+
+                ligneCouleur.appendChild(lblCouleur);
+                ligneCouleur.appendChild(selectCouleur);
+                div.appendChild(ligneCouleur);
+
+                const btnSuppr = document.createElement("button");
+                btnSuppr.type = "button";
+                btnSuppr.className = "action";
+                btnSuppr.textContent = "Supprimer cette zone";
+                btnSuppr.addEventListener("click", function() {
+                    if (zoneSelectionnee === zoneObj) selectionnerZone(null);
+                    coucheZones.removeLayer(cercle);
+                    afficherInformation("Zone supprimée.");
+                });
+                div.appendChild(document.createElement("br"));
+                div.appendChild(btnSuppr);
+                cercle.bindPopup(div);
+            }
+        };
+        zoneObj.uniteRayon = rayonUnite.value || "km";
+        zoneObj.majPopup();
+
+        cercle.on("click", function(e) {
+            if (e && L.DomEvent) L.DomEvent.stopPropagation(e);
+            selectionnerZone(zoneObj);
+        });
+
+        cercle.on("mousedown", function(e) {
+            if (!modeZoneActif) return;
+            if (e.originalEvent && e.originalEvent.button !== 0) return;
+            L.DomEvent.stop(e);
+            selectionnerZone(zoneObj);
+            dragEnCours = { type: "move", zone: zoneObj };
+            map.dragging.disable();
+        });
+
+        function appliquerCouleurZone(couleur) {
+            if (!couleur) return;
+            cercle.setStyle({ color: couleur, fillColor: couleur });
+            if (zoneSelectionnee === zoneObj) couleurZone.value = couleur;
+            zoneObj.majPopup();
+            afficherInformation("Couleur de la zone modifiée : " + couleur);
+        }
+
+        function ouvrirSelecteurCouleurZone(e) {
+            fermerMenuContextuel();
+            const panneau = document.createElement("div");
+            panneau.id = "menu-contextuel";
+            panneau.style.padding = "8px 10px";
+            panneau.style.minWidth = "210px";
+            const titre = document.createElement("div");
+            titre.className = "menu-coordonnees";
+            titre.textContent = "Couleur de la zone";
+            panneau.appendChild(titre);
+            const rangee = document.createElement("div");
+            rangee.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;";
+            ["#2e7d32", "#1d64c8", "#d32f2f", "#ff7b00", "#7b1fa2", "#00838f", "#fbc02d", "#222222"].forEach(function(hex) {
+                const pastille = document.createElement("button");
+                pastille.type = "button";
+                pastille.style.cssText = "width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #333;background:" + hex + ";cursor:pointer;";
+                pastille.addEventListener("click", function() { appliquerCouleurZone(hex); fermerMenuContextuel(); });
+                rangee.appendChild(pastille);
+            });
+            const inputCouleur = document.createElement("input");
+            inputCouleur.type = "color";
+            inputCouleur.value = /^#[0-9a-f]{6}$/i.test(cercle.options.color || "") ? cercle.options.color : "#2e7d32";
+            inputCouleur.addEventListener("input", function() { appliquerCouleurZone(inputCouleur.value); });
+            rangee.appendChild(inputCouleur);
+            panneau.appendChild(rangee);
+            L.DomEvent.disableClickPropagation(panneau);
+            L.DomEvent.disableScrollPropagation(panneau);
+            map.getContainer().appendChild(panneau);
+            const taille = map.getSize();
+            let x = (e && e.containerPoint) ? e.containerPoint.x : 20;
+            let y = (e && e.containerPoint) ? e.containerPoint.y : 20;
+            if (x + panneau.offsetWidth > taille.x) x = Math.max(0, taille.x - panneau.offsetWidth - 4);
+            if (y + panneau.offsetHeight > taille.y) y = Math.max(0, taille.y - panneau.offsetHeight - 4);
+            panneau.style.left = x + "px";
+            panneau.style.top = y + "px";
+            menuContextuel = panneau;
+        }
+
+        cercle.on("contextmenu", function(e) {
+            selectionnerZone(zoneObj);
+            ouvrirMenuContextuel(e, "Zone (" + formaterRayon(cercle.getRadius()) + ")", [
+                { texte: "Changer la couleur", action: function() { ouvrirSelecteurCouleurZone(e); } },
+                {
+                    texte: "Supprimer cette zone",
+                    action: function() {
+                        if (zoneSelectionnee === zoneObj) selectionnerZone(null);
+                        coucheZones.removeLayer(cercle);
+                        afficherInformation("Zone supprimée.");
+                    }
+                }
+            ]);
+        });
+
+        coucheZones.addLayer(cercle);
+        selectionnerZone(zoneObj);
+
+        if (modeZoneActif) activerModeZone(false);
+        afficherInformation("Zone tracée à " + centre.lat.toFixed(6) + ", " + centre.lng.toFixed(6) + " (rayon " + formaterRayon(rayonMetres) + ").");
+    }
+
+    map.on("mousemove", function(e) {
+        if (!dragEnCours) return;
+        const zoneObj = dragEnCours.zone;
+        const cercle = zoneObj.cercle;
+        if (dragEnCours.type === "move") {
+            cercle.setLatLng(e.latlng);
+            zoneObj.majPoignees();
+        } else if (dragEnCours.type === "resize") {
+            const centre = cercle.getLatLng();
+            const nouveauRayon = Math.max(50, map.distance(centre, e.latlng));
+            cercle.setRadius(nouveauRayon);
+            zoneObj.majPoignees();
+        }
+    });
+
+    function terminerDragZone() {
+        if (!dragEnCours) return;
+        const zoneObj = dragEnCours.zone;
+        dragEnCours = null;
+        map.dragging.enable();
+        zoneObj.majPopup();
+    }
+
+    map.on("mouseup", terminerDragZone);
+    document.addEventListener("mouseup", terminerDragZone);
+
+    function activerModeZone(actif) {
+        modeZoneActif = actif;
+        window.__modeZoneActif = actif;
+        bandeauZone.classList.toggle("actif", actif);
+        map.getContainer().style.cursor = actif ? "crosshair" : "";
+    }
+
+    boutonZone.addEventListener("click", function() { activerModeZone(!modeZoneActif); });
+    boutonFermerZone.addEventListener("click", function() { activerModeZone(false); });
+
+    map.on("click", function(e) {
+        if (!modeZoneActif || dragEnCours) return;
+        tracerCercleZone(e.latlng, obtenirRayonMetres(), couleurZone.value, "carte");
+    });
+
+    function brancherZoneSurGroupe(groupe) {
+        if (!groupe || !groupe.on || groupe._zoneBranche) return;
+        groupe._zoneBranche = true;
+        groupe.on("click", function(e) {
+            if (!modeZoneActif) return;
+            if (e && L.DomEvent) L.DomEvent.stopPropagation(e);
+            const cible = (e && e.layer) ? e.layer : e.target;
+            if (cible && typeof cible.getAllChildMarkers === "function") {
+                const enfants = cible.getAllChildMarkers();
+                if (enfants && enfants.length > 1) {
+                    if (minuteurClicCluster) {
+                        clearTimeout(minuteurClicCluster);
+                        minuteurClicCluster = null;
+                    }
+                    if (typeof cible.spiderfy === "function") {
+                        cible.spiderfy();
+                    }
+                    return;
+                }
+            }
+            const centre = extraireCentreZone(cible, e.latlng);
+            const nom = cible && cible.donneesSauvegarde ? cible.donneesSauvegarde.nom : "pastille";
+            tracerCercleZone(centre, obtenirRayonMetres(), couleurZone.value, nom);
+        });
+    }
+
+    brancherZoneSurGroupe(groupeGlobal);
+    brancherZoneSurGroupe(pointsManuels);
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && modeZoneActif) {
+            terminerDragZone();
+            activerModeZone(false);
+        }
+    });
+})();
+</script>
+
+<!-- INJECTION_PYTHON-->
 
 </body>
 </html>
-
