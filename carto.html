@@ -2373,7 +2373,9 @@ function afficherInformation(message) {
     function analyserCoordonnees(saisie) {
         const mots = saisie.trim().split(/[\s,;]+/);
         if (mots.length === 2) {
-            const r = convertirCoordonnees({latitude: mots[0], longitude: mots[1]});
+            // ordre "lat lon", sinon ordre Lambert "X Y"
+            const r = convertirCoordonnees({latitude: mots[0], longitude: mots[1]})
+                || (Math.abs(parseFloat(mots[0])) > 90 ? convertirCoordonnees({latitude: mots[1], longitude: mots[0]}) : null);
             if (r) return {libelle: saisie.trim(), lat: r.latitude, lon: r.longitude, zoom: 17};
         }
         return null;
@@ -2402,6 +2404,24 @@ function afficherInformation(message) {
         montrer(res[0]);
     }
     bouton.addEventListener("click", lancerRecherche);
+
+    // Ouverture directe : ?lat=..&lon=.. ou ?point=X%20Y (options zoom et nom)
+    (function ouvrirDepuisAdresse() {
+        const p = new URLSearchParams(window.location.search);
+        let saisie = p.get("point");
+        if (!saisie && p.has("lat") && p.has("lon")) saisie = p.get("lat") + " " + p.get("lon");
+        if (!saisie) return;
+        // virgule décimale acceptée dans lat/lon
+        if (!p.get("point")) saisie = saisie.replace(/,/g, ".");
+        const coord = analyserCoordonnees(saisie);
+        if (!coord) { message("Coordonnées non reconnues dans l'adresse de la page."); return; }
+        const zoom = parseInt(p.get("zoom"), 10);
+        if (Number.isFinite(zoom)) coord.zoom = Math.min(19, Math.max(1, zoom));
+        const nom = p.get("nom");
+        if (nom) coord.libelle = nom.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        champ.value = saisie;
+        montrer(coord);
+    })();
     champ.addEventListener("keydown", function(e) { if (e.key === "Enter") lancerRecherche(); });
 })();
 </script>
